@@ -326,6 +326,20 @@ body:has(dialog[open]){overflow:hidden}
  #settingsScope,.settingsActions,#settingsHint{padding-block:.32rem;font-size:.8rem}
  #settings{max-height:98dvh}
 }
+.subnav{display:flex;margin:0 1rem .6rem;background:#eef3fa;border-radius:12px;padding:4px;flex:none}
+.subnav button{flex:1 auto;padding:.64rem .24rem;color:#50617b;font-weight:700;font-size:.9rem;border-radius:9px}
+.subnav button[aria-pressed=true]{background:white;color:#155aca;box-shadow:0 1px 5px #16315720}
+.subbody{padding:.35rem 1.15rem 1rem;font-size:.92rem}
+.subbody p,#includeBox{color:#52627a;line-height:1.45;display:block;margin-bottom:.55rem}
+#stockList button,.rec{display:flex;align-items:center;justify-content:space-between;width:100%;gap:.5rem;padding:.7rem 0;border-bottom:1px solid #ebeff6;font-variant-numeric:tabular-nums}
+#stockList button b{padding:.38rem .72rem;font-size:.82rem;background:#dcf8ed;color:#04664d;border-radius:20px}
+#stockList button[aria-pressed=false] b{background:#fff0eb;color:#a3300c}
+#stockAlert,.miss{color:#a3300c}.ok{color:#04664d}
+#includeBox{font-size:.85rem;margin-top:.85rem}#includeNow{vertical-align:middle;accent-color:#1459c8;width:17px;height:17px}
+.subbody h3{font-size:1rem;margin:1rem 0 .3rem}
+.rec{font-size:.87rem}.rec>span:last-child{text-align:right}.rec .color{white-space:normal}
+#settingsHint{max-height:20vh;overflow:auto;flex-shrink:0}
+@media(max-width:420px){.subbody{padding-inline:.8rem}.rec{font-size:.79rem;gap:.28rem}.subnav button{font-size:.83rem}}
 </style>
 </head>
 <body>
@@ -429,12 +443,20 @@ body:has(dialog[open]){overflow:hidden}
 </dialog>
 <dialog id="settings" aria-labelledby="settingsTitle" aria-describedby="settingsScope">
  <div class="dialogbar">
-   <div><span id="settingsZone"></span><h2 id="settingsTitle">Bugünün çorap renkleri</h2></div>
+   <div><span id="settingsZone"></span><h2 id="settingsTitle">Çorap takibi</h2></div>
    <button type="button" class="square close" aria-label="Ayarları kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
  </div>
  <p id="settingsScope"></p>
- <div id="settingsView" tabindex="0" role="region" aria-label="Giriş saatine göre renkler">
-   <table class="colorTable">
+ <div class="subnav"><button id="stockTab">Stok</button><button id="hoursTab">Renkler</button><button id="logTab">Anons geçmişi</button></div>
+ <div id="settingsView" tabindex="0" role="region" aria-label="Alan ayarları">
+   <section id="stockPane" class="subbody">
+    <p>Bitmiş renge dokun. Sıradaki gruplar stoktaki renklere göre düzenlenir. Stok gece yarısı sıfırlanır.</p>
+    <div id="stockList"></div><small id="stockAlert" role="alert"></small>
+    <label id="includeBox"><input type="checkbox" id="includeNow"> <b id="nowGroup"></b><br>Yalnızca bu gruba henüz çorap vermediysen seç.</label>
+    <div id="preview"></div>
+   </section>
+   <section id="logPane" class="subbody" hidden><p>Son 7 gün · Çıkış saati ve “Anons yaptım” kaydı. İşaret yoksa anonsun yapılıp yapılmadığını görevliye sor.</p><div id="logRows"></div></section>
+   <table id="hoursPane" class="colorTable" hidden>
     <thead><tr><th scope="col">Giriş</th><th scope="col">Çorap rengi</th><th scope="col">Çıkış</th></tr></thead>
     <tbody id="settingsRows"></tbody>
    </table>
@@ -754,7 +776,8 @@ function save(key,value){
   }catch{memory.set(key,value);warnStorage()}
 }
 function cleanup(day){
-  const before=key=>key.slice(0,10)<day;
+  const cutoff=new Date(Date.parse(day)-6*86400000).toISOString().slice(0,10);
+  const before=key=>key.slice(0,10)<cutoff;
   try{
     for(let i=localStorage.length-1;i>=0;--i){
       const key=localStorage.key(i);
@@ -881,6 +904,7 @@ function drawCards(s){
     toggle.onclick=()=>{
       const n=at(new Date());
       if(zone===panelZone&&n.today===s.today&&n.active?.idx===s.call.idx&&shade(n.today,n.active)===exitColor){
+        save(rowKey(s.today,s.call)+'/at',done?null:n.time+':'+n.seconds);
         save(rowKey(s.today,s.call)+'/done',done?null:'1');
       }
       tick(true);
@@ -935,6 +959,7 @@ function tick(force=false){
     closeColors();
     el('date').textContent=s.date;
   }
+  if(s.sec>=690*60&&!fetchLocal(s.today+'/'+zone.id+'/seen'))save(s.today+'/'+zone.id+'/seen','1');
   latest=s;
   const key=[s.today,s.current?.idx,s.active?.idx,s.call.idx,s.callTomorrow,s.giveTomorrow,s.allDone].join('/');
   if(force||key!==lastView){
@@ -982,12 +1007,97 @@ function closeColors(){
   editor=null;
   if(dialog.open)dialog.close();
 }
+const stockKey=d=>d+'/'+zone.id+'/out';
+const stockOf=d=>(fetchLocal(stockKey(d))||'').replace(/[^0-4]/g,'');
+const pieces=c=>c===5?[0,4]:[c];
+const unavailable=(c,out)=>pieces(c).some(n=>out.includes(n));
+function history(s){
+ const list=[];
+ for(let back=0;back<7;back++){
+  const d=new Date(Date.parse(s.today)-back*86400000).toISOString().slice(0,10);
+  if(back&& !fetchLocal(d+'/'+zone.id+'/seen'))continue;
+  const rows=slots.filter(r=>back||r.exit*60<=s.sec).reverse();
+  if(!rows.length)continue;
+  list.push('<h3>'+ (back?d.split('-').reverse().join('.'):'Bugün')+'</h3>');
+  for(const r of rows){
+   const key=rowKey(d,r),yes=announced(d,r),stamp=fetchLocal(key+'/at');
+   const when=/^\d\d:\d\d:\d\d$/.test(stamp)?' · '+stamp:'';
+   const open=!back&&s.active===r;
+   list.push('<div class="rec"><b>'+hm(r.exit)+'</b>'+colorText(shade(d,r))+'<span class="'+(yes?'ok':'miss')+'">'+(yes?'İşaretlendi'+when:open?'Bekliyor':'İşaret yok')+'</span></div>');
+  }
+ }
+ el('logRows').innerHTML=list.join('')||'Bugün henüz çıkış saati gelmedi.';
+}
+function panel(id){
+ for(const name of ['stock','hours','log']){
+  el(name+'Pane').hidden=name!==id;
+  el(name+'Tab').setAttribute('aria-pressed',name===id);
+ }
+ dialog.querySelector('.settingsActions').hidden=id==='log';
+ el('settingsHint').hidden=id==='log'||!el('settingsHint').textContent;
+ el('settingsView').scrollTop=0;
+ if(id==='hours'&&editor)editor.fields[(latest.current||slots.find(r=>editable(latest,r))||slots.at(-1)).idx].closest('tr').scrollIntoView({block:'center'});
+}
+for(const id of ['stock','hours','log'])el(id+'Tab').onclick=()=>panel(id);
+function stockUI(s){
+ const e=editor;
+ el('includeBox').hidden=!s.current;
+ el('includeNow').checked=e.include===s.current?.idx&&!!s.current;
+ el('nowGroup').textContent=s.current?hm(s.current.start)+' grubunu da değiştir':'';
+ for(const b of el('stockList').children){
+  const on=!e.out.includes(b.dataset.stock);
+  b.setAttribute('aria-pressed',on);
+  b.lastElementChild.textContent=on?'Stokta var':'Stokta yok';
+ }
+ const changes=slots.filter(r=>e.colors[r.idx]!==e.initial[r.idx]);
+ el('preview').innerHTML=changes.length?'<h3>Değişecek gruplar</h3>'+changes.map(r=>'<div class="rec">'+hm(r.start)+colorText(e.initial[r.idx])+' → '+colorText(e.colors[r.idx])+'</div>').join(''):'';
+}
+function planStock(s){
+ const e=editor;
+ if(!e||s.today!==e.day)return;
+ e.colors=e.base.slice();
+ for(const r of slots){
+  if(r.start*60<=s.sec&&e.include!==r.idx||e.manual.has(r.idx))continue;
+  const prior=fetchLocal(rowKey(s.today,r)+'/prior');
+  if(prior!==null&&/^[0-5]$/.test(prior))e.colors[r.idx]=Number(prior);
+ }
+ const first=slots.find(r=>r.start*60>s.sec||r===s.current&&e.include===r.idx);
+ if(e.out===e.original&&e.include===null){e.colors=e.base.slice();refreshColors(s);return}
+ if(first){
+  for(const r of slots.slice(first.idx)){
+   const c=e.colors[r.idx];
+   const occupied=n=>slots.slice(0,r.idx).some(a=>a.exit>r.start&&pieces(e.colors[a.idx]).some(x=>pieces(n).includes(x)));
+   if(!unavailable(c,e.out)&&(!occupied(c)||e.out===e.original&&e.original===''))continue;
+   const options=[4,0,1,2,3].filter(x=>!unavailable(x,e.out));
+   const best=options.find(n=>!occupied(n)&&!slots.slice(r.idx+1,r.idx+3).some(a=>!unavailable(e.colors[a.idx],e.out)&&pieces(e.colors[a.idx]).includes(n)));
+   e.colors[r.idx]=best??options.find(n=>!occupied(n))??options[0];
+  }
+ }
+ refreshColors(s);
+}
+el('stockList').onclick=ev=>{
+ const b=ev.target.closest('[data-stock]');
+ if(!b||!editor)return;
+ const i=b.dataset.stock;
+ const out=editor.out.includes(i)?editor.out.replace(i,''):editor.out+i;
+ if(out.length===5){el('stockAlert').textContent='En az bir renk seçili kalmalı.';return}
+ el('stockAlert').textContent='';
+ editor.out=out;
+ planStock(at(new Date()));
+};
+el('includeNow').onchange=()=>{
+ const s=at(new Date());editor.include=el('includeNow').checked?s.current?.idx:null;planStock(s)
+};
+
 function openColors(){
   if(document.querySelector('dialog[open]'))return;
   tick();
   const s=latest;
   const initial=slots.map(r=>shade(s.today,r));
-  editor={day:s.today,zone,initial,colors:initial.slice()};
+  const out=stockOf(s.today);
+  editor={day:s.today,zone,initial,manual:new Set(),colors:initial.slice(),base:initial.slice(),original:out,out,include:null,current:s.current?.idx};
+  el('stockAlert').textContent='';
+  el('stockList').innerHTML=names.slice(0,5).map((_,i)=>'<button data-stock="'+i+'">'+colorText(i)+'<b></b></button>').join('');
   el('settingsZone').textContent='Ayarlar · '+zone.label;
   el('settingsScope').textContent=s.date+' · Yalnızca bu tarayıcıda geçerli.';
   const opts=names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
@@ -999,22 +1109,24 @@ function openColors(){
   editor.fields=Array.from(el('settingsRows').querySelectorAll('select'));
   refreshColors(s);
   dialog.showModal();
-  const focus=s.current||slots.find(r=>editable(s,r))||slots.at(-1);
-  editor.fields[focus.idx].closest('tr').scrollIntoView({block:'center',behavior:'instant'});
+  panel('stock');
 }
 function refreshColors(s){
   if(!editor)return;
   if(editor.day!==s.today||editor.zone!==zone){closeColors();return}
   const {fields,initial,colors}=editor;
-  let dirty=false,custom=false;
+  let dirty=editor.out!==editor.original,custom=!!editor.out;
+  if(editor.current!==s.current?.idx&&(dirty||editor.colors.some((v,i)=>v!==editor.initial[i]))){closeColors();notify('Giriş saati değişti. Stokları tekrar kontrol et.');return}
+  editor.current=s.current?.idx;
   for(const r of slots){
     const i=r.idx,field=fields[i],locked=!editable(s,r);
     const stored=shade(s.today,r);
-    if(locked||initial[i]===colors[i])initial[i]=colors[i]=stored;
+    if(locked||initial[i]===colors[i]&&stored!==initial[i])initial[i]=colors[i]=editor.base[i]=stored;
     const changed=colors[i]!==initial[i];
     if(changed)dirty=true;
-    if(!locked&&colors[i]!==r.color)custom=true;
+    if(r.start*60>s.sec&&colors[i]!==r.color)custom=true;
     field.disabled=locked;
+    for(const o of field.options)o.disabled=r.end*60>s.sec&&unavailable(Number(o.value),editor.out);
     field.value=String(colors[i]);
     field.classList.toggle('changed',changed);
     field.previousElementSibling.className='swatch c'+colors[i];
@@ -1038,20 +1150,24 @@ function refreshColors(s){
     }
     if(hint)break;
   }
+  if(dirty&&editor.out.length>=3)hint='Üçten az renk var. Gruplar karışabilir. '+hint;
+  if(s.current&&unavailable(colors[s.current.idx],editor.out))hint='Mevcut grubun rengi korundu. '+hint;
+  stockUI(s);history(s);
   el('settingsHint').textContent=hint;
-  el('settingsHint').hidden=!hint;
+  el('settingsHint').hidden=!hint||!el('logPane').hidden;
 }
 el('settingsRows').onchange=e=>{
   const field=e.target;
   if(!editor||field.tagName!=='SELECT')return;
   const i=Number(field.dataset.index), c=Number(field.value),s=at(new Date());
-  if(editor.fields[i]===field&&names[c]&&editable(s,slots[i]))editor.colors[i]=c;
+  if(editor.fields[i]===field&&names[c]&&editable(s,slots[i])){editor.manual.add(i);editor.base[i]=editor.colors[i]=c;}
   refreshColors(s);
 };
 el('useDefaults').onclick=()=>{
   if(!editor)return;
   const s=at(new Date());
-  for(const r of slots)if(editable(s,r))editor.colors[r.idx]=r.color;
+  editor.out='';editor.include=null;editor.reset=true;
+  for(const r of slots)if(r.start*60>s.sec&&editable(s,r))editor.base[r.idx]=editor.colors[r.idx]=r.color;
   refreshColors(s);
 };
 el('saveColors').onclick=()=>{
@@ -1061,8 +1177,17 @@ el('saveColors').onclick=()=>{
   }
   const {initial,colors}=editor;
   const changed=slots.filter(r=>colors[r.idx]!==initial[r.idx]);
-  if(changed.some(r=>!editable(s,r)||shade(s.today,r)!==initial[r.idx])){
+  if(stockOf(s.today)!==editor.original||editor.current!==s.current?.idx&&editor.out!==editor.original||changed.some(r=>!editable(s,r)||shade(s.today,r)!==initial[r.idx])){
     closeColors();tick(true);notify('Çizelge değişti. Renkleri yeniden kontrol et.');return;
+  }
+  save(stockKey(s.today),editor.out||null);
+  for(const r of slots){
+    const key=rowKey(s.today,r)+'/prior';
+    if(editor.manual.has(r.idx)||editor.reset&&r.start*60>s.sec)save(key,null);
+    else if(changed.includes(r)&&editor.out!==editor.original){
+      if(!editor.out)save(key,null);
+      else if(fetchLocal(key)===null)save(key,String(initial[r.idx]));
+    }
   }
   for(const r of changed){
     const c=colors[r.idx];
@@ -1094,6 +1219,7 @@ document.addEventListener('fullscreenchange',()=>{
 window.addEventListener('storage',e=>{
   if(!e.key||e.key===areaKey){selectZone(readZone());return}
   if(e.key.startsWith(prefix)){
+    if(editor&&stockOf(editor.day)!==editor.original)closeColors();
     if(editor&&slots.some(r=>editor.colors[r.idx]!==editor.initial[r.idx]&&shade(editor.day,r)!==editor.initial[r.idx])){
       closeColors();notify('Renkler başka bir pencerede değişti. Yeniden kontrol et.');
     }
