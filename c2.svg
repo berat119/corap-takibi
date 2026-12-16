@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 218" aria-hidden="true">
+<defs>
+  <linearGradient id="tube" x1="61" x2="144" y1="65" y2="65" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#ff9343"/><stop offset=".22" stop-color="#ffb76e"/><stop offset=".54" stop-color="#ff9343"/><stop offset=".91" stop-color="#ff731d"/><stop offset="1" stop-color="#ec570e"/>
+  </linearGradient>
+  <linearGradient id="foot" x1="62" x2="96" y1="104" y2="170" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#ff9343" stop-opacity="0"/><stop offset=".35" stop-color="#ffb76e" stop-opacity=".53"/><stop offset=".8" stop-color="#ff731d"/><stop offset="1" stop-color="#ec570e"/>
+  </linearGradient>
+  <linearGradient id="toe" x1=".15" x2=".65" y1=".1" y2="1">
+    <stop stop-color="#ff731d"/><stop offset=".53" stop-color="#ec570e"/><stop offset="1" stop-color="#b73702"/>
+  </linearGradient>
+  <linearGradient id="white" x1="62" x2="146" y1="1" y2="1" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#fff" stop-opacity=".93"/><stop offset=".32" stop-color="white"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/>
+  </linearGradient>
+  <pattern id="rib" width="4.3" height="4" patternUnits="userSpaceOnUse">
+    <path d="M1 0V4" stroke="#fff" opacity=".135" stroke-width="1.65"/>
+    <path d="M3.2 0V4" stroke="#b73702" opacity=".14" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="knit" width="4.25" height="4.25" patternUnits="userSpaceOnUse">
+    <path d="M.7 .9 2 2.9 3.3 .9" fill="none" stroke="#fff" stroke-width="1" opacity=".14"/>
+  </pattern>
+  <radialGradient id="floor"><stop stop-color="#b73702" stop-opacity=".22"/><stop offset="1" stop-color="#b73702" stop-opacity="0"/></radialGradient>
+  <path id="base" d="M62 21 Q62 12 72 12 H135 Q145 12 145 21 V107 C145 129 141 141 119 153 L63 184 C41 196 20 190 11 172 C3 156 11 137 28 128 L55 113 Q62 109 62 99Z"/>
+  <clipPath id="edge"><use xlink:href="#base"/></clipPath>
+  <g id="one">
+    <use xlink:href="#base" fill="url(#tube)"/>
+    <g clip-path="url(#edge)">
+      <path fill="url(#foot)" d="M-1 93H147V197H-1Z"/>
+      <path fill="url(#toe)" d="M-4 117H25 C53 120 76 149 73 186 L28 201 L-3 176Z"/>
+      <path d="M146 96C120 94 96 117 99 143 Q100 155 106 165L152 137Z" fill="url(#toe)"/>
+      <path d="M26 124C54 127 73 153 70 183 M143 99C113 99 93 135 107 157" stroke="white" stroke-opacity=".33" stroke-width="1.45" stroke-dasharray="3 2.5" fill="none"/>
+      <path fill="url(#white)" d="M58 29Q105 33 148 29 V39 Q105 43 58 39ZM58 47Q105 51 148 47V57 Q105 61 58 57Z"/>
+      <path fill="url(#rib)" d="M61 9H148V98Q105 104 61 98Z"/>
+      <path fill="url(#knit)" d="M-4 98 Q105 103 148 98V194H-4Z"/>
+      <path d="M62 65 Q104 69 145 65" fill="none" stroke="#b73702" stroke-opacity=".21" stroke-width="2"/>
+      <path d="M63 20Q105 24 144 20" stroke="#b73702" stroke-width="3.8" stroke-linecap="round" opacity=".37" fill="none"/>
+      <path d="M63 16 Q105 19 144 16" stroke="white" stroke-opacity=".46" stroke-width="3.3" fill="none"/>
+      <path d="M62 106L90 116 64 112M62 111 85 126 58 116" fill="#b73702" opacity=".11"/>
+      <path d="M12 174 C25 192 39 192 63 180 L119 149 Q142 138 144 112" stroke="#b73702" opacity=".2" stroke-width="5" fill="none"/>
+    </g>
+  </g>
+</defs>
+<ellipse cx="126" cy="201" rx="102" ry="12" fill="url(#floor)"/>
+<g transform="translate(3 7) rotate(-6 100 94) scale(.905 .94)">
+  <use xlink:href="#one"/><use xlink:href="#base" fill="#b73702" opacity=".12"/>
+</g>
+<g transform="translate(88 10) rotate(13 100 94) scale(.93 1)">
+  <use xlink:href="#one"/>
+</g>
+</svg>

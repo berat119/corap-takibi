@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ZeplinX oyun alanları için Türkiye saatine göre girişte verilecek çorap rengi ve çıkış anonsları.">
+<meta name="application-name" content="Çorap Takibi">
+<title>Çorap Takibi · ZeplinX</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
+<style>@font-face{font-family:DM;src:url(DMSans_400Regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(DMSans_700Bold.woff) format('woff');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{font-family:DM,"Segoe UI",Arial,sans-serif;color:#13253d;background:#f4f7fc;--muted:#586980;--ink:#13253d;--brand:#175ed2;--border:#e1e8f1;--paper:white;--side:clamp(1.2rem,2.3vw,1.9rem);font-synthesis:none}
+body,h1,h2,p{margin:0}
+body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:transparent;padding:0;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;letter-spacing:inherit;touch-action:manipulation;border-radius:9px;transition:background .16s,box-shadow .16s}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1069e7;outline-offset:3px}
+button:active{transform:translateY(1px)}
+.sr,.symbols{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.ic{width:1.25rem;height:1.25rem;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.frame{width:min(90%,68rem);margin:auto}
+header{background:white;border-bottom:1px solid var(--border)}
+.bar,.brand,.tools,.place,.intro,.today,.time,.range,.panel h2,.panelFoot,.tablebar,.dialogbar,.color,.until,.confirmed,.choice{display:flex;align-items:center}
+.bar,.intro,.panelFoot,.tablebar,.dialogbar,.choice{justify-content:space-between}
+.bar{height:5rem}
+.brand{gap:.7rem;letter-spacing:-.055rem;font-weight:700;font-size:1.42rem;white-space:nowrap}
+.brand img{width:2.75rem;height:2.75rem}
+.brand span span{color:#324766}
+.tools{gap:1.5rem}
+.place{gap:.45rem;color:#4a5e79;font-size:.96rem}
+.place .ic{width:1.15rem}
+.square{width:2.55rem;height:2.55rem;color:#41546e;background:white;border:1px solid #dae3ef;border-radius:.72rem}
+.square:hover{color:var(--brand);background:#f3f7ff}
+.square .ic{width:1.12rem}
+main.frame{padding-bottom:2rem}
+.intro{padding:2.15rem 0 1.45rem;gap:.9rem}
+h1{font-size:clamp(2.06rem,3vw,2.42rem);letter-spacing:-.05em;line-height:1.2}
+.today{gap:1.45rem;white-space:nowrap}
+#date{color:var(--muted);font-size:1rem;letter-spacing:-.012em}
+.time{gap:.8rem;letter-spacing:-.04em;font-size:1.85rem;font-weight:700}
+.time time{display:inline-flex;align-items:baseline;font-variant-numeric:tabular-nums}
+.time time span{color:#52647c}
+.pulse{display:inline-block;background:#16ae7a;border-radius:50%;width:.56rem;height:.56rem;box-shadow:0 0 0 5px #ddf5ee}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
+.c0{--light:#fff8df;--tint:#fff1be;--line:#f2dd9a;--accent:#966000;--spot:#ffca1a}
+.c1{--light:#edf6ff;--tint:#dcebff;--line:#c7defb;--accent:#165ec9;--spot:#3386f1}
+.c2{--light:#fff4e9;--tint:#ffe6cf;--line:#ffd4b0;--accent:#bd4b09;--spot:#ff802e}
+.c3{--light:#e9faf3;--tint:#d4f6e7;--line:#b6e8d1;--accent:#0b8053;--spot:#20ba7f}
+.c4{--light:#fff2f3;--tint:#ffdcde;--line:#ffc1c7;--accent:#b62137;--spot:#ed4050}
+.c5{--light:#fff8e8;--tint:#ffdfdc;--line:#f2cdaf;--accent:#9c4022;--spot:linear-gradient(115deg,#ffc718 49%,#ed4050 51%)}
+.panel{min-width:0;position:relative;padding:0 var(--side);border:1px solid var(--line);border-radius:1.45rem;background:linear-gradient(115deg,var(--light) 4%,var(--tint) 102%);display:flex;flex-direction:column;justify-content:space-between}
+.body{position:relative;display:flex;align-items:center;min-height:clamp(12.65rem,17.7vw,13.75rem);flex:1;padding:1.65rem 0}
+.words{z-index:1}
+.panel h2{gap:.56rem;letter-spacing:-.025em;line-height:1.3;font-size:clamp(1.03rem,1.6vw,1.17rem)}
+.panel h2 .ic{width:1.39rem;height:1.39rem;color:var(--accent);stroke-width:2.15}
+.shade{display:flex;align-items:center;gap:.6rem;font-size:clamp(2.6rem,4.95vw,3.95rem);font-weight:700;line-height:1.04;letter-spacing:-.054em;margin:1.12rem 0 .82rem;color:var(--accent)}
+.c5 .shade{font-size:clamp(1.85rem,3.15vw,2.28rem);margin:.56rem 0}
+.range{gap:.48rem;font-size:1.22rem;letter-spacing:-.02em;font-weight:700;color:#2c4158;line-height:1.3}
+.range .ic{width:1.16rem;height:1.16rem}
+.dash{margin:0 .31em}
+.range .dash{margin:0 -.22em}
+.art{pointer-events:none;user-select:none;position:absolute;width:46%;height:auto;max-height:93%;object-fit:contain;top:50%;right:-1.2%;transform:translateY(-48%)}
+.panelFoot{gap:.25rem;min-height:4.5rem;border-top:1px solid color-mix(in srgb,var(--accent) 17%,transparent);font-size:1rem;color:#34475c;letter-spacing:-.01em}
+.panelFoot strong{font-weight:700;font-size:1.4rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--ink)}
+.now{box-shadow:0 0 0 2px var(--accent)}
+.now h2{color:var(--accent)}
+.announce{background:#142943;color:white;font-weight:700;min-height:2.87rem;font-size:1.04rem;padding:.5rem 1.3rem;border-radius:.8rem;box-shadow:0 3px 7px #11284815}
+.announce:hover{background:#254366}
+.announce .ic{stroke-width:2.7}
+.confirmed,.until{gap:.44rem;color:var(--ink)}
+.confirmed{font-size:1.08rem}
+.under{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:2.75rem;padding:0 .32rem}
+#warning{margin-top:1rem;color:#8e4412}
+.upcoming{background:white;margin-top:1.5rem;border:1px solid var(--border);border-radius:1.35rem;box-shadow:0 4px 16px rgba(35,58,91,.032);overflow:hidden}
+.tablebar,.dialogbar{padding:0 var(--side);min-height:4.6rem;gap:.75rem}
+.tablebar h2,.dialogbar h2{letter-spacing:-.035em;font-size:1.34rem}
+.link{color:var(--brand);font-weight:700;font-size:.97rem;min-height:2.6rem;padding:0 .64rem;margin-right:-.64rem}
+.link:hover{background:#ecf4ff}
+.link .ic{width:1.17rem;height:1.17rem}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:left;vertical-align:middle}
+.next thead th,.planTable thead th{font-size:.93rem;letter-spacing:-.01em;font-weight:400;color:#556780;background:#f7f9fd;height:2.82rem}
+.next th,.next td{padding:0 var(--side);font-size:1.06rem;line-height:1.2;letter-spacing:-.01em}
+.next th:first-child{width:27%}
+.next th:last-child{width:35%}
+.next tbody tr{height:3.55rem}
+.next tbody tr+tr,.planTable tbody tr+tr{border-top:1px solid #e9eef5}
+.color{gap:.65rem;font-weight:700;color:#23354c}
+.swatch{display:inline-block;flex:none;width:.97rem;height:.97rem;background:var(--spot);border-radius:50%;box-shadow:inset 0 0 0 1px #162d440a}
+.empty{color:#8595a7}
+dialog{padding:0;width:min(35rem,94vw);max-width:none;max-height:88vh;max-height:88dvh;color:var(--ink);border:none;border-radius:1.35rem;box-shadow:0 24px 84px #101f3d30;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0d1e3c61;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogbar{padding:1rem 1.4rem}
+.close{width:2.35rem;height:2.35rem}
+.close .ic{width:1.3rem}
+#goBack{background:#142943;color:white;font-weight:700;padding:.8rem .6rem;margin:0 1rem .75rem}
+#planView{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#planView:focus-visible{outline-offset:-3px}
+.planTable th,.planTable td{padding:0 .35rem;letter-spacing:-.02em}
+.planTable th:first-child{width:37%;padding-left:1.4rem}
+.planTable th:last-child{width:22%}
+.planTable tbody th{font-weight:400}
+.planTable thead th{position:sticky;top:0;z-index:3}
+.planTable tr{height:2.95rem}
+.planTable .thisEntry{background:#edf5ff}
+.planTable .thisCall{background:#e5f8ef}
+.planTable .thisEntry th,.planTable .thisCall td:last-child{font-weight:bold}
+.planNote,.choose p{font-size:.94rem;color:var(--muted);line-height:1.45}
+.planNote{border-top:1px solid var(--border);padding:1rem 1.4rem}
+.checked{color:#0a845a;margin-left:.4rem}
+.checked .ic{width:1.1rem;height:1.1rem;vertical-align:middle}
+.choose{padding:0 1.4rem 1.35rem}
+.choice{border:1px solid var(--border);padding:.9rem 1rem}
+.choice[aria-pressed=true],.choice:hover{border-color:#5a95fc;background:#eff6ff;color:var(--brand)}
+@media(max-width:960px){
+  .frame{width:93%}.cards{gap:1rem}.body{min-height:11.65rem}.panelFoot{min-height:4rem}
+  .range{font-size:1.08rem}.art{width:44%;right:-2.5%}.panel h2{font-size:1rem;gap:.4rem}.panel h2 .ic{width:1.2rem}
+  .intro{padding:1.6rem 0 1.25rem}.bar{height:4.6rem}.c2 .shade{font-size:clamp(2.24rem,4.5vw,3.1rem)}
+  .announce{padding:.45rem .84rem}.today{gap:1.1rem}.shade{margin:1.05rem 0 .65rem}.next td,.next th{padding:0 1.25rem}
+}
+@media(max-width:740px){
+  :root{--side:1.13rem}
+  .frame{width:calc(100% - 2rem);max-width:34rem}.bar{height:4.05rem}.brand{font-size:1.18rem;gap:.45rem;letter-spacing:-.04em}.brand img{width:2.17rem;height:2.17rem}
+  .place,#date{display:none}.square{width:2.39rem;height:2.39rem}.square .ic{width:1rem}
+  h1{font-size:1.56rem}.time{font-size:1.39rem;gap:.65rem}.pulse{width:.45rem;height:.45rem;box-shadow:0 0 0 4px #def5ed}
+  .intro{padding:1.25rem 0 1.04rem}.cards{grid-template-columns:minmax(0,1fr);gap:.88rem}.panel{border-radius:1.18rem}
+  .body{min-height:8.35rem;padding:1rem 0 .94rem}.art{width:min(44%,10rem);right:-1%;max-height:96%}
+  .panel h2{font-size:1rem;gap:.43rem}.panel h2 .ic{width:1.15rem;height:1.15rem}
+  .range{font-size:1rem;gap:.39rem}.range .ic{width:1rem;height:1rem}
+  .shade,.c2 .shade{font-size:2.56rem;margin:.5rem 0 .41rem;gap:.5rem}.c2 .shade{font-size:clamp(2rem,9.65vw,2.57rem)}
+  .c5 .shade{font-size:1.65rem;margin:.34rem 0}.panelFoot{min-height:3.12rem;font-size:.94rem}
+  .panelFoot strong{font-size:1.17rem}.now .panelFoot,.done .panelFoot{min-height:3.75rem}.until .ic{height:1.06rem;width:1.06rem}
+  .announce{font-size:.98rem;min-height:2.63rem;padding:.5rem 1.05rem}.confirmed{font-size:1rem}
+  .upcoming{margin-top:1rem;border-radius:1.16rem}
+  .tablebar{min-height:3.6rem;padding:0 1rem;gap:.25rem}.tablebar h2{font-size:1.09rem}.link{font-size:.92rem;gap:.36rem;padding:0 .18rem;margin-right:-.12rem}.link .ic{width:1rem}
+  .next th,.next td{font-size:.96rem;padding:0 .18rem}.next th:first-child{width:24%;padding-left:1rem}
+  .next th:last-child{width:38%}.next thead th{font-size:.875rem;height:2.55rem}
+  .next tbody tr{height:2.94rem}.color{gap:.42rem}.swatch{width:.8rem;height:.8rem}
+  main.frame{padding-bottom:1.4rem}
+}
+@media(max-width:490px){
+  .dialogbar,.planNote{padding:.93rem 1rem}.dialogbar{min-height:3.75rem}
+  .dialogbar h2{font-size:1.22rem}.planTable th,.planTable td{font-size:.9rem;padding:0 .12rem}
+  .planTable th:first-child{padding-left:.75rem;width:36%}.planTable th:last-child{width:22%}
+  .planTable .dash{margin:0 .11em}.planTable .color{gap:.29rem}
+  .checked{margin-left:.2rem}.checked .ic{width:.95rem}
+}
+@media(max-width:370px){
+  .frame{width:calc(100% - 1.35rem)}.intro{gap:.35rem}h1{font-size:1.38rem}.time{font-size:1.21rem}
+  .tablebar h2{font-size:1rem}.tablebar{padding:0 .74rem}.link{font-size:.88rem}.link .ic{display:none}
+  .next th:first-child{padding-left:.75rem;width:22%}.next th:last-child{width:37%}
+  .next th,.next td{font-size:.89rem}.next thead th{line-height:1.1}.panel h2{font-size:.94rem}
+  .art{width:42%;right:-2%}.c2 .shade{font-size:1.98rem}.range{font-size:.95rem}.announce{padding:.45rem .7rem}
+  .planTable th:first-child{padding-left:.35rem}.planTable th:last-child{width:21%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .bar{height:3.25rem}.intro{padding:.55rem 0}.panelFoot{min-height:3.3rem}.body{min-height:9rem;padding:.68rem 0}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{width:96%;max-width:66rem}.art{width:39%;right:-3%}
+ .shade,.c2 .shade{font-size:2.1rem;margin:.62rem 0}.c5 .shade{font-size:1.5rem}
+ .panel h2,.panelFoot,.announce{font-size:.93rem}.panelFoot strong{font-size:1.12rem}
+ .announce{padding:.4rem .65rem;min-height:2.42rem}.range{font-size:1rem}
+}
+.tools{gap:.7rem}
+.place{margin-right:1rem}
+.control{height:2.55rem;font-weight:700;font-size:.94rem;border-radius:.72rem;padding:0 .86rem;border:1px solid var(--border);gap:.48rem;white-space:nowrap;color:#314963}
+.control .ic{width:1.16rem;height:1.16rem}
+#install,.control:hover{background:#edf5ff;color:#135cc8;border-color:#cde1ff}
+#install:hover{background:#dbeaff}
+#sound[aria-pressed="true"]{background:#e5f8ef;border-color:#b9e8d1;color:#066543}
+#sound[aria-pressed="true"]:hover{background:#d7f4e6}
+#bubble{position:fixed;z-index:4;bottom:max(1.4rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#162b46;color:white;line-height:1.42;padding:.83rem 1.2rem;border-radius:.84rem;text-align:center;width:max-content;max-width:93vw;box-shadow:0 .4rem 2rem #12274125;pointer-events:none}
+#installInfo{width:min(28rem,92vw);overflow-y:auto}
+.guide{padding:0 1.4rem 1.45rem}
+.guideBrand{background:#eff6ff;display:flex;align-items:center;font-weight:700;font-size:1.13rem;gap:.65rem;padding:.78rem;border-radius:1rem}
+.guide p{font-size:1rem;line-height:1.45;color:#415570;margin-top:.92rem}
+.guide b{color:var(--ink);display:block;margin-bottom:.1rem}
+.guide .announce{width:100%;margin-top:.95rem}
+#swNote{color:#973b0a}
+@media(max-width:890px){.place{display:none}}
+@media(max-width:740px){
+ .tools{gap:.45rem}.wide{display:none}#install span:first-letter{text-transform:uppercase}.control{height:2.4rem;font-size:.92rem;padding:0 .62rem;gap:.35rem}
+}
+@media(max-width:520px){
+ .brand>span{line-height:1.03;display:flex;flex-direction:column;gap:.12rem}
+ .brand>span>span{font-size:.86rem;letter-spacing:-.015em}
+ .brand{gap:.3rem;font-size:1.04rem}
+ #install{font-size:.89rem}.control{padding:0 .55rem;gap:.3rem;font-size:.88rem}
+ .control .ic{width:1.04rem;height:1.04rem}.tools{gap:.4rem}
+}
+@media(max-width:400px){
+ #install{width:2.4rem;padding:0}#install span{display:none}
+ .tools{gap:.3rem}
+}
+@media(max-width:335px){
+ .brand img{width:1.8rem;height:1.8rem}
+ .control{padding:0 .4rem}
+ .brand{font-size:.96rem}.brand>span>span{font-size:.82rem}
+}
+.brandText{display:flex;align-items:center;gap:.52rem}
+#zone{display:flex;align-items:center;gap:.24rem;padding:.36rem .6rem;font-size:1.02rem;letter-spacing:-.025em;border-radius:.66rem;background:#edf5ff;color:#1c5cb7}
+#zone .ic{width:1.04rem;height:1.04rem;stroke-width:2.4}
+#zone:hover{background:#d9ebff}
+#zonePicker{width:min(24rem,92vw);overflow:auto}
+#zoneList{display:grid;gap:.56rem;margin-bottom:1rem}
+#zoneList span{font-size:1.06rem;text-align:left;font-weight:700}
+#zoneList small{display:block;font-weight:400;font-size:.92rem;color:var(--muted)}
+.scriptPanel{background:white;border:1px solid var(--border);padding:1.18rem var(--side) 1.35rem;margin-top:1.25rem;border-radius:1.35rem;box-shadow:0 4px 16px rgba(35,58,91,.032)}
+.scriptHead,.scriptMeta,.variations,#cue{display:flex;align-items:center}
+.scriptHead{justify-content:space-between;gap:.8rem}
+.scriptMeta{gap:1rem;flex-wrap:wrap}
+.scriptMeta h2{font-size:1.28rem;letter-spacing:-.035em}
+#cue{gap:.42rem;font-size:.94rem;font-weight:700;letter-spacing:-.012em;color:#40546e}
+#cue .swatch{width:.78rem;height:.78rem}
+.variations{background:#f2f5fa;border-radius:.82rem;padding:.21rem;flex:none;gap:.09rem}
+.variations button{font-size:.94rem;font-weight:700;color:#55667c;min-height:2.14rem;padding:.32rem .95rem;letter-spacing:-.015em}
+.variations button:hover{color:#164cae;background:#e2edff}
+.variations button[aria-pressed=true]{background:white;color:#135dc8;box-shadow:0 1px 4px #13253d20}
+#readText{margin:.85rem 0 0;color:#1b304d;letter-spacing:-.017em;font-size:clamp(1.16rem,1.58vw,1.34rem);line-height:1.47;text-wrap:pretty}
+#readText strong{color:var(--accent);font-weight:700}
+.scriptPanel.onAir{border-color:var(--line)}
+.onAir #readText{font-weight:700}
+.panel.closed{--accent:#374d79;--light:#f0f4ff;--tint:#e1e9fa;--line:#c9d7f2}
+.closed .shade{font-size:clamp(2.05rem,3.52vw,3.16rem)}
+.entriesEnded .shade{display:block;line-height:1.1;text-wrap:balance;font-size:clamp(1.75rem,3.4vw,2.95rem);margin-bottom:0}
+.single{font-weight:700}
+.lastLabel{display:block;color:#52647c;font-size:.88rem;margin-left:1.6rem;line-height:1.3}
+.upcoming{margin-top:1.25rem}
+@media(max-width:875px){
+ .scriptMeta{gap:.34rem .8rem}.variations button{padding-inline:.7rem}
+ .scriptMeta h2{font-size:1.16rem}
+}
+@media(max-width:740px){
+ .scriptPanel,.upcoming{margin-top:1rem}
+ .scriptPanel{padding:.94rem 1rem 1.03rem;border-radius:1.16rem}
+ .scriptHead{display:block}.scriptMeta{justify-content:space-between;gap:.28rem .55rem}
+ .scriptMeta h2{font-size:1.08rem}
+ .variations{margin-top:.79rem;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .variations button{grid-column:span 2;min-height:2.42rem;padding:.34rem .18rem;font-size:.9rem}
+ .variations button:nth-last-child(-n+2){grid-column:span 3}
+ #readText{font-size:1.09rem;line-height:1.4;margin-top:.78rem}
+ #cue{font-size:.88rem;gap:.26rem}
+ #cue .swatch{width:.65rem;height:.65rem}
+ .lastLabel{font-size:.82rem;margin-left:1.22rem}
+ .brandText{gap:.34rem}#zone{font-size:.92rem;padding:.26rem .32rem;gap:.05rem}
+ .panelFoot strong:has(.dash){font-size:1rem}
+ .closed .shade{font-size:2.08rem}
+ .entriesEnded .shade{font-size:clamp(1.65rem,8vw,2.08rem)}
+}
+@media(max-width:550px){
+ .brandText{align-items:flex-start;flex-direction:column;gap:0}
+ .brand{font-size:1.08rem;gap:.4rem}
+ #zone{margin:0 -.12rem -.26rem;padding:.12rem .12rem .24rem;color:#195db8;background:transparent;font-size:.91rem}
+ .brand img{width:2.16rem;height:2.16rem}
+}
+@media(max-width:432px){#install{width:2.4rem;padding:0}#install span{display:none}}
+@media(max-width:345px){
+ .bar .brand{gap:.12rem;font-size:1rem}.brand img{width:1.72rem;height:1.72rem}
+ .tools .square,#install{width:2.17rem}
+ #zone{font-size:.89rem}
+ #sound{gap:.15rem;padding:0 .27rem}
+ .panelFoot strong:has(.dash){font-size:.9rem}
+}
+#settingsKey{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default;padding:.32rem;margin:-.32rem}
+#settingsKey img{pointer-events:none;-webkit-user-drag:none}
+#settings{width:min(33rem,95vw);max-height:90vh;max-height:90dvh}
+#settings .dialogbar{padding-bottom:.44rem;gap:.6rem;flex-shrink:0}
+#settings .close{flex:none}
+#settingsZone{display:block;color:var(--brand);font-weight:700;font-size:.9rem;margin-bottom:.24rem}
+#settingsScope{padding:0 1.4rem 1rem;color:var(--muted);font-size:.92rem;line-height:1.4}
+#settingsView{overflow:auto;overscroll-behavior:contain;min-height:0;scroll-padding-top:2.3rem;scrollbar-width:thin}
+.colorTable{font-size:1rem;letter-spacing:-.018em;font-variant-numeric:tabular-nums}
+.colorTable th,.colorTable td{padding:.37rem .45rem;white-space:nowrap}
+.colorTable thead th{position:sticky;top:0;z-index:1;color:#52627a;background:#f4f7fc;font-size:.88rem;padding-block:.57rem}
+.colorTable th:first-child{width:35%;padding-left:1.4rem}
+.colorTable :is(th,td):last-child{width:21%;padding-right:1.4rem;text-align:right}
+.colorTable tbody th{font-weight:400}
+.colorTable tbody tr+tr{border-top:1px solid #edf0f6}
+.colorTable tbody tr.current{background:#f0f6ff}
+.colorTable tbody tr.current th{font-weight:bold;color:#175ab9}
+.colorTable .past{color:#7a8596}
+.colorSelect{display:flex;align-items:center;position:relative}
+.colorSelect .swatch,.colorSelect svg{position:absolute;pointer-events:none}
+.colorSelect .swatch{left:.7rem;width:.86rem;height:.86rem}
+.colorSelect svg{right:.52rem;width:1rem;color:#52647c}
+.colorSelect select{appearance:none;-webkit-appearance:none;border:1px solid #d8e1ee;background:white;border-radius:.7rem;width:100%;color:var(--ink);font:inherit;font-weight:bold;padding:.48rem 1.68rem .48rem 2.05rem;min-height:2.55rem;cursor:pointer}
+.colorSelect select:focus-visible{outline:2px solid var(--brand)}
+.colorSelect select:disabled{opacity:1;-webkit-text-fill-color:#78849a;color:#78849a;border-color:transparent;background:transparent;cursor:default}
+.past .colorSelect svg{display:none}
+.colorSelect select.changed{border-color:#5c9aef;box-shadow:0 0 0 1px #a1c7ff}
+.settingsActions{display:flex;flex:none;align-items:center;justify-content:space-between;padding:.92rem 1.4rem;border-top:1px solid var(--border);gap:.4rem}
+#useDefaults{color:var(--brand);font-weight:bold;min-height:2.6rem;font-size:.95rem}
+.settingsActions button:disabled{cursor:default;opacity:.45;box-shadow:none}
+#settingsHint{font-size:.9rem;color:#854800;background:#fff6df;padding:.65rem 1.25rem;line-height:1.4}
+@media(max-width:490px){
+ #settings .dialogbar{padding:.88rem .9rem .38rem}
+ #settingsTitle{font-size:1.15rem}
+ #settingsScope{padding:0 .9rem .8rem;font-size:.86rem}
+ #settingsHint,.settingsActions{padding:.7rem .9rem}
+ .colorTable{font-size:.89rem}
+ .colorTable td,.colorTable th{padding:.28rem .1rem}
+ .colorTable th:first-child{width:34%;padding-left:.65rem}
+ .colorTable :is(th,td):last-child{width:18%;padding-right:.65rem}
+ .colorTable .dash{margin:0 .06rem}
+ .colorSelect select{padding:.5rem 1.18rem .5rem 1.4rem;font-size:16px;letter-spacing:-.025em}
+ .colorSelect .swatch{left:.42rem;width:.69rem;height:.69rem}
+ .colorSelect svg{right:.2rem;width:.85rem}
+ #useDefaults{font-size:.88rem}
+}
+@media(max-width:365px){
+ .colorTable{font-size:.81rem}
+ .colorTable th:first-child{padding-left:.36rem}
+ .colorTable :is(th,td):last-child{padding-right:.37rem;width:16%}
+ .colorSelect select{font-size:.84rem;padding-left:1.16rem;padding-right:.9rem}
+ .colorSelect .swatch{width:.56rem;height:.56rem;left:.36rem}
+ .colorSelect svg{width:.69rem;right:.1rem}
+}
+@media(max-height:440px){
+ #settings .dialogbar{min-height:0;padding-block:.36rem}
+ #settingsTitle{font-size:1.02rem}
+ #settingsZone{margin:0;font-size:.8rem}
+ #settingsScope,.settingsActions,#settingsHint{padding-block:.32rem;font-size:.8rem}
+ #settings{max-height:98dvh}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 5.5 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.5l5.5 4zM15 8a5.8 5.8 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 5.5 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.5l5.5 4zM16 9l6 6m-6 0 6-6"/></symbol>
+ <symbol id="i-install" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8m-4-4h8"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 3H4a1 1 0 0 0-1 1v5M15 3h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m6 0h5a1 1 0 0 0 1-1v-5"/></symbol>
+ <symbol id="i-exitfull" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="i-enter" viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></symbol>
+ <symbol id="i-call" viewBox="0 0 24 24"><path d="M6 8H4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3c4 .2 8 2.1 11 4V4c-3 2-7.5 4-12 4Zm1 7 2 6H5.5L4 15M21 9a4 4 0 0 1 0 5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5v6l4 2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+ <symbol id="i-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.7" width="18" height="16.5" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 4h.05m3.95 0h.05m3.95 0h.05M8 17.5h.05m3.95 0h.05"/></symbol>
+ <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.25"/><path d="M10 2h4m-2 0v3m6 2 1.6-1.6M12 9v5"/></symbol>
+</svg>
+<header>
+ <div class="frame bar">
+  <div class="brand"><button type="button" id="settingsKey" aria-label="ZeplinX ayarları" aria-haspopup="dialog"><img width="44" height="44" src="logo.svg" alt="" draggable="false"></button><div class="brandText"><span>ZeplinX</span><button type="button" id="zone" title="Oyun alanını değiştir" aria-haspopup="dialog"><span id="zoneName">Soft Play</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button></div></div>
+  <div class="tools">
+   <div class="place"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Forum Ankara</div>
+   <button type="button" id="sound" class="control" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-muted"/></svg><span>Sesi aç</span></button>
+   <button type="button" id="install" class="control" aria-label="Uygulamayı yükle" title="Uygulamayı yükle" hidden><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg><span><span class="wide">Uygulamayı </span>yükle</span></button>
+   <button type="button" class="square" id="full" aria-label="Tam ekran" title="Tam ekran"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg></button>
+  </div>
+ </div>
+</header>
+<main class="frame">
+ <div class="intro">
+   <h1>Çorap takibi</h1>
+   <div class="today">
+     <div id="date"></div>
+     <div class="time" title="Türkiye saati"><span class="pulse" aria-hidden="true"></span><time id="time"></time></div>
+   </div>
+ </div>
+ <div class="cards">
+   <section id="give" class="panel" aria-label="Giriş"></section>
+   <section id="call" class="panel" aria-label="Çıkış"></section>
+ </div>
+ <div id="changes" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div id="warning" role="alert" hidden></div>
+ <section id="readout" class="scriptPanel" aria-labelledby="readHeading">
+   <div class="scriptHead">
+     <div class="scriptMeta">
+       <h2 id="readHeading">Uygun anonslar</h2>
+       <span id="cue"></span>
+     </div>
+     <div class="variations" id="variants" role="group" aria-label="Anons metni seç">
+       <button type="button" data-text="0" aria-pressed="true">Standart</button>
+       <button type="button" data-text="1" aria-pressed="false">Davet</button>
+       <button type="button" data-text="2" aria-pressed="false">Seans</button>
+       <button type="button" data-text="3" aria-pressed="false">Aileler</button>
+       <button type="button" data-text="4" aria-pressed="false">İkinci anons</button>
+     </div>
+   </div>
+   <p id="readText"></p>
+ </section>
+ <section class="upcoming" aria-labelledby="nextTitle">
+   <div class="tablebar">
+     <h2 id="nextTitle">Yaklaşan saatler</h2>
+     <button type="button" class="link" id="openPlan" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Tüm çizelge</button>
+   </div>
+   <table class="next">
+     <thead><tr><th scope="col">Saat</th><th scope="col">Girişte verilecek</th><th scope="col">Çıkış anonsu</th></tr></thead>
+     <tbody id="nextRows"></tbody>
+   </table>
+ </section>
+ <noscript>Otomatik saat takibi için tarayıcıda JavaScript açık olmalı.</noscript>
+</main>
+<div id="bubble" role="status" aria-live="polite" hidden></div>
+<dialog id="zonePicker" aria-labelledby="zoneHeading">
+  <div class="dialogbar"><h2 id="zoneHeading">Oyun alanı seç</h2><button type="button" class="square close" aria-label="Alan seçimini kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="choose"><div id="zoneList"></div><p>Bu tarayıcı seçtiğin alanı hatırlar.</p></div>
+</dialog>
+<dialog id="installInfo" aria-labelledby="installHeading">
+ <div class="dialogbar"><h2 id="installHeading">Uygulamayı yükle</h2><button type="button" class="square close" aria-label="Kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <div class="guide">
+  <div class="guideBrand"><img width="45" height="45" alt="" src="logo.svg">ZeplinX Çorap Takibi</div>
+  <button type="button" id="installNow" class="announce" hidden>Şimdi yükle</button>
+  <p><b>Bilgisayarda</b> Chrome veya Edge’de adres çubuğundaki yükleme simgesini seç. Tarayıcı menüsündeki uygulama yükleme seçeneğini de kullanabilirsin.</p>
+  <p><b>Telefonda</b> Chrome menüsünden veya Safari’de Paylaş’tan “Ana ekrana ekle”yi seç.</p>
+  <p><b>Ses için</b> Uygulamayı açıp “Sesi aç”a bas. Anonsu işaretlemezsen 2 ve 4 dakika sonra zil tekrar çalar. 21.45 kapanışında tek zil çalar. Pencereyi küçültebilirsin. Uygulama kapalıyken veya cihaz uykudayken zil çalışmaz.</p>
+  <p id="swNote" hidden>Çevrimdışı hazırlık tamamlanamadı. İnternet bağlantını kontrol edip sayfayı yenile.</p>
+ </div>
+</dialog>
+<dialog id="plan" aria-labelledby="planTitle">
+ <div class="dialogbar"><h2 id="planTitle">Günlük çizelge</h2><button type="button" class="square close" aria-label="Çizelgeyi kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <button type="button" id="goBack" hidden></button>
+ <div id="planView" tabindex="0" role="region" aria-label="Günün tüm giriş ve çıkışları">
+  <table class="planTable">
+   <thead><tr><th scope="col">Giriş</th><th scope="col">Çorap rengi</th><th scope="col">Çıkış</th></tr></thead>
+   <tbody id="planRows"></tbody>
+  </table>
+ </div>
+ <div class="planNote">Son anons ve kapanış 21.45’te.</div>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle" aria-describedby="settingsScope">
+ <div class="dialogbar">
+   <div><span id="settingsZone"></span><h2 id="settingsTitle">Bugünün çorap renkleri</h2></div>
+   <button type="button" class="square close" aria-label="Ayarları kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+ </div>
+ <p id="settingsScope"></p>
+ <div id="settingsView" tabindex="0" role="region" aria-label="Giriş saatine göre renkler">
+   <table class="colorTable">
+    <thead><tr><th scope="col">Giriş</th><th scope="col">Çorap rengi</th><th scope="col">Çıkış</th></tr></thead>
+    <tbody id="settingsRows"></tbody>
+   </table>
+ </div>
+ <p id="settingsHint" role="status" hidden></p>
+ <div class="settingsActions">
+  <button id="useDefaults" type="button">Varsayılana dön</button>
+  <button id="saveColors" type="button" class="announce" disabled>Kaydet</button>
+ </div>
+</dialog>
+<script>
+// Forum Ankara. The end of an entrance slot belongs to the next group.
+// The last three exit times follow the handwritten changes on the daily sheet.
+const Schedule = (() => {
+  const zone = 'Europe/Istanbul';
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: zone, hourCycle: 'h23', year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', second:'2-digit'
+  });
+  const calendar = new Intl.DateTimeFormat('tr-TR',{timeZone:zone,day:'numeric',month:'long',year:'numeric',weekday:'long'});
+  const pad = n => String(n).padStart(2, '0');
+  const hm = m => pad(Math.floor(m/60))+':'+pad(m%60);
+  const duration = s => (s >= 3600 ? pad(Math.floor(s/3600))+':' : '')+hm(s%3600);
+  const names = ['Sarı','Mavi','Turuncu','Yeşil','Kırmızı','Sarı ve kırmızı'];
+  const slots = Array.from({length:22},(_,idx)=>{
+    const start = 600 + idx * 30;
+    return {idx,start,end:Math.min(start+30,1245),color:idx%4,exit:idx<19?start+90:[1260,1290,1305][idx-19]};
+  });
+  const finalSlot=slots.at(-1);
+  const closingMinute=finalSlot.exit;
+  // Prompts can be acknowledged for five minutes. No new sound after closing.
+  const ringOffsets=row=>row.exit===closingMinute?[0]:[0,120,240];
+  const events=[...new Set(slots.flatMap(t=>[t.start,t.exit]))].sort((a,b)=>a-b)
+    .map(time=>({time,give:slots.find(r=>r.start===time),call:slots.find(r=>r.exit===time)}));
+  function at(date){
+    const {year,month,day,hour,minute,second}=Object.fromEntries(clock.formatToParts(date).map(o=>[o.type,Number(o.value)]));
+    const today=year+'-'+pad(month)+'-'+pad(day);
+    const tomorrow=new Date(Date.UTC(year,month-1,day+1)).toISOString().slice(0,10);
+    const sec=hour*3600+minute*60+second;
+    const daySec=86400;
+    const closed=sec>=closingMinute*60;
+    const current=slots.find(s=>sec>=s.start*60 && sec<s.end*60);
+    const active=slots.find(s=>sec>=s.exit*60 && sec<(s.exit+5)*60);
+    const next=slots.find(s=>sec<s.exit*60);
+    const give=current||slots[0], call=active||next||slots[0];
+    const giveTomorrow=sec>=slots.at(-1).end*60, callTomorrow=!next&&!active;
+    const upcoming=events.filter(e=>e.time*60>sec).slice(0,4);
+    const time=hm(hour*60+minute);
+    return {today,tomorrow,closed,finalCall:call===finalSlot,sec,time,seconds:pad(second),date:calendar.format(date),current,active,
+      give,call,giveTomorrow,callTomorrow,upcoming,allDone:upcoming.length===0,
+      giveDay:giveTomorrow?tomorrow:today,callDay:callTomorrow?tomorrow:today,
+      remaining:call.exit*60-sec+(active?300:callTomorrow?daySec:0)};
+  }
+  return {at,slots,events,hm,names,duration,finalSlot,closingMinute,ringOffsets};
+})();
+
+const Announcements=(()=>{
+  const zones=[
+    {id:'soft',label:'Soft Play',spoken:'Soft Play'},
+    {id:'trambolin',label:'Trambolin',spoken:'Trambolin'},
+    {id:'toddler',label:'Toddler',spoken:'Çocuk Oyun Alanı'}
+  ];
+  const getZone=id=>zones.find(z=>z.id===id)||zones[0];
+  function version(zone,shade,closing){
+    if(closing)return [
+      ['Kapanış','Değerli ZeplinX misafirlerimiz, bugünlük hizmet süremizin sonuna gelmiş bulunuyoruz. Tüm misafirlerimizi çıkış alanına davet ediyor, bizleri tercih ettiğiniz için teşekkür ediyoruz. İyi akşamlar dileriz.']
+    ];
+    const exit=zone.spoken+(zone.id==='toddler'?' çıkışına':' çıkış alanına');
+    const color=Schedule.names[shade].toLocaleLowerCase('tr-TR');
+    return [
+      ['Standart',Schedule.names[shade]+' çoraplı misafirlerimizin oyun süresi dolmuştur. Lütfen '+zone.spoken+' çıkışına geliniz.'],
+      ['Davet','Değerli misafirlerimiz, '+color+' renkli çorap kullanan misafirlerimizin oyun süresi sona ermiştir. Sizleri '+exit+' davet ediyoruz.'],
+      ['Seans','Sayın misafirlerimiz, '+color+' çorap grubumuzun seansı sona ermiştir. İlgili misafirlerimizin '+exit+' gelmelerini rica ederiz.'],
+      ['Aileler','Değerli misafirlerimiz, '+color+' çoraplı çocuklarımızın oyun süresi sona ermiştir. Çocuklarımızı ve velilerimizi '+exit+' bekliyoruz.'],
+      ['İkinci anons','Değerli misafirlerimiz, '+color+' çoraplı misafirlerimiz için çıkış anonsumuzu tekrarlıyoruz. Lütfen '+exit+' yöneliniz.']
+    ];
+  }
+  return {zones,getZone,version};
+})();
+
+const sockArt=["c0.svg","c1.svg","c2.svg","c3.svg","c4.svg","c5.svg"];
+// A short, local, two-note sound, scheduled directly on the audio clock.
+function createBellBuffer(ctx,volume=1){
+  const sr=ctx.sampleRate, buf=ctx.createBuffer(1,Math.ceil(1.24*sr),sr), out=buf.getChannelData(0);
+  for(const [offset,freq,level] of [[0,659.255,.5],[.255,880,.48]]){
+    for(let i=Math.ceil(sr*offset);i<out.length;i++){
+      const t=i/sr-offset, phase=t*freq*2*Math.PI;
+      const env=level*Math.min(1,t/.009)*Math.exp(-4.45*t)*Math.min(1,(out.length-i)/(.075*sr));
+      out[i]+=volume*env*(Math.sin(phase)+.21*Math.sin(2.006*phase)*Math.exp(-2*t)+.09*Math.sin(3.014*phase)*Math.exp(-6*t));
+    }
+  }
+  return buf;
+}
+function makeBellQueue(ctx,schedule,isDone){
+  const buffer=createBellBuffer(ctx), softer=createBellBuffer(ctx,.8);
+  const nodes=new Map();
+  let anchor=null, day='', sample=null;
+  function play(time,clip=buffer){
+    const n=ctx.createBufferSource();
+    n.buffer=clip;
+    n.connect(ctx.destination);
+    n.start(time);
+    return n;
+  }
+  function stop(n){if(n){n.onended=null;try{n.stop()}catch{}try{n.disconnect()}catch{}}}
+  function clear(){
+    for(const j of nodes.values())stop(j.source);
+    nodes.clear();day='';anchor=null;
+  }
+  function sync(ms,force=false){
+    if(ctx.state!=='running'){clear();return}
+    const clock=ctx.currentTime;
+    const now=schedule.at(new Date(ms));
+    const delta=ms/1000-clock;
+    // Rebuild on clock changes, sleep or crossing midnight. Never replay old groups.
+    if(!force && day===now.today && anchor!==null && Math.abs(anchor-delta)<.65)return;
+    const base=clock-now.sec-(ms%1000)/1000;
+    const keep=new Set();
+    for(const [date,offset] of [[now.today,0],[now.tomorrow,86400]]){
+      for(const row of schedule.slots){
+        if(isDone(date,row))continue;
+        for(const seconds of schedule.ringOffsets(row)){
+          const local=row.exit*60+seconds;
+          if(local>schedule.closingMinute*60)continue;
+          const key=date+'/'+row.exit+'/'+seconds;
+          const time=base+offset+local;
+          const prior=nodes.get(key);
+          if(prior&&prior.time<=clock&&clock<prior.time+1.25){
+            keep.add(key);continue
+          }
+          if(time<=clock)continue;
+          keep.add(key);
+          if(prior&&Math.abs(prior.time-time)<.65)continue;
+          if(prior)stop(prior.source);
+          const source=play(time,seconds===0?buffer:softer);
+          nodes.set(key,{source,time});
+          source.onended=()=>{if(nodes.get(key)?.source===source)nodes.delete(key);source.disconnect()};
+        }
+      }
+    }
+    for(const [key,j] of nodes)if(!keep.has(key)){stop(j.source);nodes.delete(key)}
+    day=now.today;anchor=delta;
+  }
+  function preview(){
+    stop(sample);sample=play(ctx.currentTime+.04);
+    const instance=sample;
+    instance.onended=()=>{instance.disconnect();if(sample===instance)sample=null};
+  }
+  return {sync,preview,clear,close(){clear();stop(sample);sample=null}};
+}
+function setupBell({schedule,isDone,icon,button,notify}){
+  const key='zeplinx-corap-zil-v2';
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  let ctx=null, queue=null, owner=null, primed=false, away=false, requested=false;
+  const enabled=()=>!!ctx&&ctx.state==='running';
+  const intended=()=>{try{return localStorage.getItem(key)==='1'}catch{return false}};
+  function savePref(v){try{localStorage.setItem(key,v?'1':'0')}catch{}}
+  function render(){
+    const playing=enabled()&&!!owner;
+    const label=playing?'Ses açık':'Sesi aç';
+    const title=playing?'Anons işaretlenmezse 2 ve 4 dakika sonra tekrar çalar. Kapanışta tek zil. Kapatmak için dokun.':'Kısa bir deneme zili çal ve çıkış uyarılarını aç';
+    if(button.title!==title){
+      button.title=title;
+      button.innerHTML=icon(playing?'sound':'muted')+'<span>'+label+'</span>';
+      button.setAttribute('aria-pressed',String(playing));
+    }
+  }
+  function leave(){
+    if(queue)queue.clear();
+    if(owner){owner.cancel.abort();owner.release?.();owner=null}
+    render();
+  }
+  function take(){
+    if(owner||away||!enabled()||!requested)return;
+    const ticket={cancel:new AbortController(),leader:false};
+    owner=ticket;
+    function lead(){
+      if(owner!==ticket||!enabled())return;
+      ticket.leader=true;
+      queue.sync(Date.now());
+    }
+    // A site opened in a tab and as an installed app shares a single alarm.
+    if(navigator.locks?.request){
+      navigator.locks.request(key,{signal:ticket.cancel.signal},async lock=>{
+        if(!lock||ticket!==owner||!enabled())return;
+        lead();
+        await new Promise(resolve=>{ticket.release=resolve});
+      }).catch(err=>{if(err.name!=='AbortError'&&owner===ticket)lead()});
+    }else lead();
+    render();
+  }
+  function stop(){
+    requested=false;primed=false;leave();
+    if(ctx){
+      const old=ctx;
+      old.onstatechange=null;
+      queue?.close();
+      queue=null;ctx=null;
+      if(old.state!=='closed')old.close().catch(()=>{});
+    }
+    render();
+  }
+  function state(){
+    if(!enabled()||away||!requested){leave();return}
+    if(!queue)queue=makeBellQueue(ctx,schedule,isDone);
+    take();
+    if(primed){
+      primed=false;
+      savePref(true);queue.preview();
+      notify('Ses açık. Pencereyi küçültebilirsin.');
+    }
+    render();
+  }
+  function fail(){
+    stop();notify('Ses açılamadı. Sekmenin sesini ve hoparlörü kontrol edip tekrar dene.');
+  }
+  function start(manual){
+    if(!Audio){if(manual)notify('Bu tarayıcı sesi desteklemiyor. Chrome veya Edge kullan.');return}
+    try{
+      requested=true;primed=manual;
+      if(!ctx||ctx.state==='closed'){
+        ctx=new Audio();
+        queue=null;
+        ctx.onstatechange=()=>{try{state()}catch{fail()}};
+      }
+      const active=ctx;
+      if(enabled())state();
+      else if(manual){
+        ctx.resume().then(()=>{if(active===ctx)state()}).catch(()=>{if(active===ctx)fail()});
+        setTimeout(()=>{if(ctx===active&&!enabled())notify('Ses duraklatıldı. “Sesi aç”a tekrar dokun.')},1400);
+      }else render();
+    }catch{if(manual)fail();else stop()}
+  }
+  button.onclick=()=>{
+    if(enabled()&&owner){
+      savePref(false);stop();notify('Anons zili kapatıldı.');
+    }else start(true);
+  };
+  window.addEventListener('storage',ev=>{
+    if(ev.key===key||ev.key===null){
+      if(!intended())stop();
+      else if(!requested)start(false);
+    }
+  });
+  const pause=()=>{away=true;leave()};
+  const restore=()=>{
+    away=false;
+    if(requested&&ctx){
+      if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+      state();
+    }
+  };
+  window.addEventListener('pagehide',pause);
+  window.addEventListener('pageshow',ev=>{if(ev.persisted)restore()});
+  document.addEventListener('resume',restore);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)restore()});
+  render();if(intended())start(false);
+  return {sync(ms,force=false){if(owner?.leader&&enabled())queue.sync(ms,force)}};
+}
+
+function setupInstall(notify){
+  const get=id=>document.getElementById(id);
+  const button=get('install'), help=get('installInfo'), again=get('installNow');
+  const standalone=window.matchMedia?.('(display-mode: standalone)');
+  let prompt=null, installed=false;
+  const refresh=()=>{
+    button.hidden=location.protocol==='file:'||!!standalone?.matches||!!navigator.standalone||installed;
+    again.hidden=!prompt;
+  };
+  refresh();
+  standalone?.addEventListener?.('change',refresh);
+  if(!['https:','http:'].includes(location.protocol))return;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;refresh()});
+  window.addEventListener('appinstalled',()=>{
+    installed=true;prompt=null;
+    if(help.open)help.close();
+    refresh();notify('Çorap Takibi yüklendi.');
+  });
+  async function install(){
+    if(!prompt){if(!help.open)help.showModal();return}
+    const p=prompt;prompt=null;again.hidden=true;
+    if(help.open)help.close();
+    try{
+      await p.prompt();
+      if((await p.userChoice).outcome==='accepted'){installed=true;refresh()}
+    }catch{if(!installed)help.showModal()}
+  }
+  button.onclick=install;again.onclick=install;
+  if(navigator.serviceWorker&&window.isSecureContext){
+    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{
+      get('swNote').hidden=false;
+    });
+  }
+}
+
+(() => {
+'use strict';
+const {at,hm,names,slots,events,duration}=Schedule;
+const el=id=>document.getElementById(id);
+const icon=id=>'<svg class="ic" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
+const prefix='softplay-socks-v1/';
+const memory=new Map();
+let lastDay='', latest=null, lastView='', speechKey='';
+function warnStorage(){
+  el('warning').hidden=false;
+  el('warning').textContent='Tarayıcı kayıt izni vermedi. Seçimler bu sayfa kapanana kadar geçerli.';
+}
+function fetchLocal(key){
+  if(memory.has(key))return memory.get(key);
+  try{return localStorage.getItem(prefix+key)}catch{warnStorage();return null}
+}
+function save(key,value){
+  try{
+    if(value===null)localStorage.removeItem(prefix+key);
+    else localStorage.setItem(prefix+key,String(value));
+    memory.delete(key);
+  }catch{memory.set(key,value);warnStorage()}
+}
+function cleanup(day){
+  const before=key=>key.slice(0,10)<day;
+  try{
+    for(let i=localStorage.length-1;i>=0;--i){
+      const key=localStorage.key(i);
+      if(key?.startsWith(prefix)&&before(key.slice(prefix.length)))localStorage.removeItem(key);
+    }
+  }catch{warnStorage()}
+  for(const k of memory.keys())if(before(k))memory.delete(k);
+}
+const areaKey='zeplinx-selected-zone';
+function readZone(){
+  try{return Announcements.getZone(localStorage.getItem(areaKey))}
+  catch{return Announcements.getZone('soft')}
+}
+let zone=readZone();
+const rowKey=(day,r)=>day+'/'+(zone.id==='soft'?'':zone.id+'/')+r.start;
+let textIndex=0, textSlot='';
+const selectZone=next=>{
+  zone=next; textIndex=0; textSlot='';
+  closeColors();
+  if(el('zonePicker').open)el('zonePicker').close();
+  tick(true);
+};
+el('zone').onclick=()=>{
+  el('zoneList').innerHTML=Announcements.zones.map(z=>'<button type="button" class="choice" data-zone="'+z.id+'" aria-pressed="'+(z.id===zone.id)+'"><span>'+z.label+
+    (z.id==='toddler'?'<small>'+z.spoken+'</small>':'')+'</span>'+(z.id===zone.id?icon('check'):'')+'</button>').join('');
+  el('zonePicker').showModal();
+};
+el('zoneList').onclick=ev=>{
+  const btn=ev.target.closest('[data-zone]');
+  if(!btn)return;
+  const next=Announcements.getZone(btn.dataset.zone);
+  try{localStorage.setItem(areaKey,next.id)}catch{warnStorage()}
+  selectZone(next);
+};
+const announced=(day,r)=>fetchLocal(rowKey(day,r)+'/done')==='1';
+const shade=(day,r)=>{
+  const stored=fetchLocal(rowKey(day,r)+'/color');
+  return typeof stored==='string'&&/^[0-5]$/.test(stored)?Number(stored):r.color;
+};
+const swatch=c=>'<span class="swatch c'+c+'" aria-hidden="true"></span>';
+const colorText=c=>'<span class="color">'+swatch(c)+'<span>'+names[c]+'</span></span>';
+const period=row=>hm(row.start)+'<span class="dash">–</span>'+hm(row.end);
+const picture=c=>'<img alt="" class="art" width="260" height="218" draggable="false" src="'+sockArt[c]+'">';
+function showCard(card,c,heading,kind,time,foot,variants){
+  card.className='panel c'+c+' '+variants;
+  card.innerHTML='<div class="body"><div class="words"><h2>'+icon(kind)+heading+'</h2>'+
+    '<div class="shade">'+(c===5?'Sarı ve<br>kırmızı':names[c])+'</div>'+
+    '<div class="range">'+icon('clock')+time+'</div></div>'+picture(c)+'</div><div class="panelFoot">'+foot+'</div>';
+}
+function drawText(s){
+  const c=shade(s.callDay,s.call);
+  const variants=Announcements.version(zone,c,s.finalCall);
+  const group=zone.id+'/'+s.callDay+'/'+s.call.idx;
+  if(group!==textSlot||!variants[textIndex]){textSlot=group;textIndex=0}
+  el('variants').hidden=variants.length===1;
+  el('readHeading').textContent=s.finalCall?'Kapanış anonsu':'Uygun anonslar';
+  const label=(s.callTomorrow?'Yarın ':'')+hm(s.call.exit);
+  el('cue').innerHTML=swatch(c)+'<span>'+label+' · '+names[c]+'</span>';
+  el('readout').className='scriptPanel c'+c+(s.active&&!announced(s.today,s.call)?' onAir':'');
+  for(const btn of el('readout').querySelectorAll('[data-text]')){
+    const i=Number(btn.dataset.text);
+    if(!variants[i]||variants.length===1)continue;
+    btn.setAttribute('aria-pressed',String(i===textIndex));
+    btn.textContent=variants[i][0];
+  }
+  const line=variants[textIndex][1];
+  const head=el('readText');
+  head.textContent='';
+  const color=names[c].toLocaleLowerCase('tr-TR');
+  const start=s.finalCall?-1:line.toLocaleLowerCase('tr-TR').indexOf(color);
+  if(start<0)head.textContent=line;
+  else{
+    const phrase=line.slice(start+color.length).match(/^ (?:renkli çorap|çoraplı|çorap)/u);
+    const end=start+color.length+(phrase?.[0].length||0);
+    const strong=document.createElement('strong');
+    strong.textContent=line.slice(start,end);
+    head.append(line.slice(0,start),strong,line.slice(end));
+  }
+}
+el('readout').onclick=ev=>{
+  const btn=ev.target.closest('[data-text]');
+  if(!btn)return;
+  const selectedSlot=textSlot;
+  tick();
+  if(el('variants').hidden||selectedSlot!==textSlot)return;
+  textIndex=Number(btn.dataset.text);drawText(latest);
+};
+function drawCards(s){
+  el('zoneName').textContent=zone.label;
+  el('zone').setAttribute('aria-label',zone.label+', oyun alanını değiştir');
+  const exitColor=shade(s.callDay,s.call);
+  const done=s.active&&announced(s.today,s.call);
+  let entryStatus;
+  if(s.closed){
+    entryStatus='Alan kapandı';
+    el('give').className='panel closed';
+    el('give').innerHTML='<div class="body"><div class="words"><h2>'+icon('moon')+zone.label+'</h2><div class="shade">'+entryStatus+'</div><div class="range">'+icon('clock')+hm(Schedule.closingMinute)+'</div></div></div><div class="panelFoot"><span>Yarın ilk giriş</span><strong>'+hm(slots[0].start)+'</strong></div>';
+  }else if(s.giveTomorrow){
+    entryStatus='Bugünkü girişler sona erdi';
+    el('give').className='panel closed entriesEnded';
+    el('give').innerHTML='<div class="body"><div class="words"><h2>'+icon('tick')+zone.label+'</h2><div class="shade">'+entryStatus+'</div></div></div><div class="panelFoot"><span>Alan kapanışı</span><strong>'+hm(Schedule.closingMinute)+'</strong></div>';
+  }else{
+    const giveColor=shade(s.giveDay,s.give);
+    const giveLabel=s.current?'Girişte verilecek':'İlk giriş';
+    const giveFoot='<span>Bu grubun çıkışı</span><strong>'+hm(s.give.exit)+'</strong>';
+    showCard(el('give'),giveColor,giveLabel,'enter',period(s.give),giveFoot,'');
+    entryStatus=giveLabel+' '+names[giveColor];
+  }
+  const title=done?'Anons yapıldı':s.finalCall?(s.closed?'Kapanış anonsu':'Son çıkış'):s.active?'Şimdi anons et':s.callTomorrow?'Yarın ilk çıkış':'Sıradaki çıkış';
+  const expiry=hm(s.call.exit);
+  let controls='<span>Anonsa kalan süre</span><strong id="count"></strong>';
+  if(s.finalCall)controls='<span>Kapanışa kalan süre</span><strong id="count"></strong>';
+  if(s.callTomorrow)controls='<span>Yarın ilk giriş aralığı</span><strong>'+period(slots[0])+'</strong>';
+  if(done){
+    controls='<b class="confirmed">'+icon('tick')+'Anons yapıldı</b><button type="button" id="undo" class="under">Geri al</button>';
+  }else if(s.active){
+    controls='<button type="button" class="announce" id="mark">'+icon('check')+'Anons yaptım</button>'+
+      (s.finalCall?'<b class="single">Son zil</b>':'<strong title="Uyarının bitmesine kalan süre" class="until">'+icon('timer')+'<span id="count"></span></strong>');
+  }
+  showCard(el('call'),exitColor,done?(s.finalCall?'Kapanış anonsu':'Çıkış anonsu'):title,'call',expiry+(s.active&&!s.finalCall?' çıkışı':''),controls,s.active?(done?'done':'now'):'');
+  if(s.active){
+    const panelZone=zone;
+    const toggle=el(done?'undo':'mark');
+    toggle.onclick=()=>{
+      const n=at(new Date());
+      if(zone===panelZone&&n.today===s.today&&n.active?.idx===s.call.idx&&shade(n.today,n.active)===exitColor){
+        save(rowKey(s.today,s.call)+'/done',done?null:'1');
+      }
+      tick(true);
+      el(done?'mark':'undo')?.focus({preventScroll:true});
+    };
+  }
+  const notice=zone.label+'. '+entryStatus+'. '+title+' '+names[exitColor]+', saat '+expiry+'.';
+  if(speechKey!==notice){speechKey=notice;el('changes').textContent=notice}
+}
+function drawNext(s){
+  const day=s.allDone?s.tomorrow:s.today;
+  el('nextTitle').textContent=s.allDone?'Yarın ilk saatler':'Yaklaşan saatler';
+  const cell=r=>r?colorText(shade(day,r)):'<span class="empty" aria-label="Yok">—</span>';
+  el('nextRows').innerHTML=(s.allDone?events.slice(0,4):s.upcoming).map(e=>
+    '<tr><th scope="row">'+hm(e.time)+'</th><td>'+cell(e.give)+'</td><td>'+cell(e.call)+(e.call===Schedule.finalSlot?'<span class="lastLabel">Kapanış</span>':'')+'</td></tr>'
+  ).join('');
+}
+function drawPlan(s){
+  const oldScroll=el('planView').scrollTop;
+  const active=s.active&&!announced(s.today,s.active);
+  el('goBack').hidden=!active;
+  if(active)el('goBack').textContent=hm(s.active.exit)+' · '+names[shade(s.today,s.call)]+' çoraplar için anonsa dön';
+  el('planRows').innerHTML=slots.map(r=>{
+    const color=shade(s.today,r);
+    const done=announced(s.today,r);
+    const highlight=s.current===r?'class="thisEntry"':s.active===r?'class="thisCall"':'';
+    return '<tr '+highlight+' data-row="'+r.idx+'"><th scope="row">'+period(r)+'</th><td>'+
+      colorText(color)+
+      '</td><td>'+hm(r.exit)+(done?'<span class="checked" title="Anons yapıldı" aria-label="Anons yapıldı">'+icon('tick')+'</span>':'')+'</td></tr>';
+  }).join('');
+  el('planView').scrollTop=oldScroll;
+}
+let messageTimer;
+function notify(text){
+  clearTimeout(messageTimer);
+  el('bubble').textContent=text;
+  el('bubble').hidden=false;
+  messageTimer=setTimeout(()=>{el('bubble').hidden=true},3800);
+}
+let bell;
+function syncTime(s){
+  el('time').innerHTML=s.time+'<span>:'+s.seconds+'</span>';
+  el('time').dateTime=s.time+':'+s.seconds;
+  if(el('count'))el('count').textContent=duration(s.remaining);
+  document.title=(s.closed?'Alan kapandı':s.active&&!announced(s.today,s.active)?names[shade(s.today,s.call)]+' · Anons zamanı':'Çorap Takibi')+' · ZeplinX '+zone.label;
+}
+function tick(force=false){
+  const now=new Date();
+  const s=at(now);
+  if(s.today!==lastDay){
+    cleanup(s.today);lastDay=s.today;
+    closeColors();
+    el('date').textContent=s.date;
+  }
+  latest=s;
+  const key=[s.today,s.current?.idx,s.active?.idx,s.call.idx,s.callTomorrow,s.giveTomorrow,s.allDone].join('/');
+  if(force||key!==lastView){
+    lastView=key;
+    drawCards(s);drawText(s);drawNext(s);
+    if(el('plan').open)drawPlan(s);
+    if(dialog.open)refreshColors(s);
+  }
+  syncTime(s);
+  bell?.sync(now.getTime(),force);
+}
+el('openPlan').onclick=()=>{
+  tick();
+  drawPlan(latest);
+  el('plan').showModal();
+  const target=el('planRows').querySelector('.thisCall')||el('planRows').querySelector('.thisEntry');
+  if(target)target.scrollIntoView({block:'center',behavior:'instant'});
+  else el('planView').scrollTop=latest.giveTomorrow?el('planView').scrollHeight:0;
+};
+el('goBack').onclick=()=>{el('plan').close();el('mark')?.focus()};
+// Daily edits live only in the hidden settings dialog until Save.
+const dialog=el('settings'),keyButton=el('settingsKey');
+let editor=null,holdTimer=null,pointer=null;
+const editable=(s,r)=>s.sec<(r.exit+5)*60&&!announced(s.today,r);
+function clearHold(){
+  clearTimeout(holdTimer);
+  pointer=null;
+}
+keyButton.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.isPrimary===false)return;
+  clearHold();
+  pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+  try{keyButton.setPointerCapture(e.pointerId)}catch{}
+  holdTimer=setTimeout(()=>{clearHold();openColors()},2000);
+});
+keyButton.addEventListener('pointermove',e=>{
+  if(pointer&&pointer.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>14)clearHold();
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])keyButton.addEventListener(name,clearHold);
+keyButton.addEventListener('contextmenu',e=>e.preventDefault());
+keyButton.addEventListener('click',e=>{if(e.detail===0)openColors()});
+window.addEventListener('blur',clearHold);
+document.addEventListener('visibilitychange',clearHold);
+function closeColors(){
+  editor=null;
+  if(dialog.open)dialog.close();
+}
+function openColors(){
+  if(document.querySelector('dialog[open]'))return;
+  tick();
+  const s=latest;
+  const initial=slots.map(r=>shade(s.today,r));
+  editor={day:s.today,zone,initial,colors:initial.slice()};
+  el('settingsZone').textContent='Ayarlar · '+zone.label;
+  el('settingsScope').textContent=s.date+' · Yalnızca bu tarayıcıda geçerli.';
+  const opts=names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
+  el('settingsRows').innerHTML=slots.map(r=>
+    '<tr><th scope="row">'+period(r)+'</th><td><div class="colorSelect">'+swatch(initial[r.idx])+
+    '<select data-index="'+r.idx+'" aria-label="'+hm(r.start)+' girişi, '+hm(r.exit)+' çıkışı">'+opts+'</select>'+
+    icon('down')+'</div></td><td>'+hm(r.exit)+'</td></tr>'
+  ).join('');
+  editor.fields=Array.from(el('settingsRows').querySelectorAll('select'));
+  refreshColors(s);
+  dialog.showModal();
+  const focus=s.current||slots.find(r=>editable(s,r))||slots.at(-1);
+  editor.fields[focus.idx].closest('tr').scrollIntoView({block:'center',behavior:'instant'});
+}
+function refreshColors(s){
+  if(!editor)return;
+  if(editor.day!==s.today||editor.zone!==zone){closeColors();return}
+  const {fields,initial,colors}=editor;
+  let dirty=false,custom=false;
+  for(const r of slots){
+    const i=r.idx,field=fields[i],locked=!editable(s,r);
+    const stored=shade(s.today,r);
+    if(locked||initial[i]===colors[i])initial[i]=colors[i]=stored;
+    const changed=colors[i]!==initial[i];
+    if(changed)dirty=true;
+    if(!locked&&colors[i]!==r.color)custom=true;
+    field.disabled=locked;
+    field.value=String(colors[i]);
+    field.classList.toggle('changed',changed);
+    field.previousElementSibling.className='swatch c'+colors[i];
+    const row=field.closest('tr');
+    row.classList.toggle('past',locked);
+    row.classList.toggle('current',s.current===r);
+  }
+  el('saveColors').disabled=!dirty;
+  el('useDefaults').disabled=!custom;
+  // A group is still inside until its exit time. Mixed socks share two colors.
+  const parts=c=>c===5?[0,4]:[c];
+  let hint='';
+  if(dirty)for(const a of slots){
+    if(a.exit*60<=s.sec)continue;
+    for(let j=a.idx+1;j<slots.length&&slots[j].start<a.exit;j++){
+      if(colors[a.idx]===initial[a.idx]&&colors[j]===initial[j])continue;
+      const shared=parts(colors[a.idx]).find(c=>parts(colors[j]).includes(c));
+      if(shared===undefined)continue;
+      hint=hm(a.start)+' ve '+hm(slots[j].start)+' grupları aynı anda içerideyken ikisinde de '+names[shared].toLocaleLowerCase('tr-TR')+' çorap olacak.';
+      break;
+    }
+    if(hint)break;
+  }
+  el('settingsHint').textContent=hint;
+  el('settingsHint').hidden=!hint;
+}
+el('settingsRows').onchange=e=>{
+  const field=e.target;
+  if(!editor||field.tagName!=='SELECT')return;
+  const i=Number(field.dataset.index), c=Number(field.value),s=at(new Date());
+  if(editor.fields[i]===field&&names[c]&&editable(s,slots[i]))editor.colors[i]=c;
+  refreshColors(s);
+};
+el('useDefaults').onclick=()=>{
+  if(!editor)return;
+  const s=at(new Date());
+  for(const r of slots)if(editable(s,r))editor.colors[r.idx]=r.color;
+  refreshColors(s);
+};
+el('saveColors').onclick=()=>{
+  const s=at(new Date());
+  if(!editor||editor.day!==s.today||editor.zone!==zone){
+    closeColors();tick(true);return;
+  }
+  const {initial,colors}=editor;
+  const changed=slots.filter(r=>colors[r.idx]!==initial[r.idx]);
+  if(changed.some(r=>!editable(s,r)||shade(s.today,r)!==initial[r.idx])){
+    closeColors();tick(true);notify('Çizelge değişti. Renkleri yeniden kontrol et.');return;
+  }
+  for(const r of changed){
+    const c=colors[r.idx];
+    save(rowKey(s.today,r)+'/color',c===r.color?null:String(c));
+  }
+  closeColors();tick(true);
+  notify(zone.label+' için bugünkü renkler güncellendi.');
+};
+dialog.addEventListener('close',()=>{if(!dialog.open)editor=null});
+for(const dialog of document.querySelectorAll('dialog')){
+  dialog.querySelector('.close').onclick=()=>dialog.close();
+  dialog.addEventListener('click',ev=>{
+    if(ev.target===dialog){
+      const rect=dialog.getBoundingClientRect();
+      if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom)dialog.close();
+    }
+  });
+}
+if(!document.fullscreenEnabled)el('full').hidden=true;
+el('full').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{el('full').hidden=true}
+};
+document.addEventListener('fullscreenchange',()=>{
+  const expanded=!!document.fullscreenElement;
+  const label=expanded?'Tam ekrandan çık':'Tam ekran';
+  el('full').title=label;el('full').setAttribute('aria-label',label);el('full').innerHTML=icon(expanded?'exitfull':'full');
+});
+window.addEventListener('storage',e=>{
+  if(!e.key||e.key===areaKey){selectZone(readZone());return}
+  if(e.key.startsWith(prefix)){
+    if(editor&&slots.some(r=>editor.colors[r.idx]!==editor.initial[r.idx]&&shade(editor.day,r)!==editor.initial[r.idx])){
+      closeColors();notify('Renkler başka bir pencerede değişti. Yeniden kontrol et.');
+    }
+    tick(true);
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){
+  const next=readZone();
+  if(next!==zone&&el('warning').hidden)selectZone(next);
+  else tick(true);
+}});
+window.addEventListener('pageshow',()=>tick(true));
+window.addEventListener('focus',()=>tick());
+setupInstall(notify);
+bell=setupBell({schedule:Schedule,isDone:announced,icon,button:el('sound'),notify});
+function update(){try{tick()}finally{setTimeout(update,1025-Date.now()%1000)}}
+update();
+})();
+
+</script>
+</body>
+</html>
