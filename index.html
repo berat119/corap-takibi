@@ -8,6 +8,7 @@
 <meta name="description" content="ZeplinX oyun alanları için Türkiye saatine göre çorap renkleri, okul grupları ve çıkış saatleri.">
 <meta name="application-name" content="Çorap Takibi">
 <title>Çorap Takibi · ZeplinX</title>
+<meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
 <style>@font-face{font-family:DM;src:url(DMSans_400Regular.woff) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(DMSans_700Bold.woff) format('woff');font-weight:700;font-display:swap}
@@ -341,6 +342,52 @@ body:has(dialog[open]){overflow:hidden}
 #settingsHint{max-height:20vh;overflow:auto;flex-shrink:0}
 @media(max-width:420px){.subbody{padding-inline:.8rem}.rec{font-size:.79rem;gap:.28rem}.subnav button{font-size:.83rem}}
 
+/* Shared team sessions */
+body.loading :is(.cards,.scriptPanel,.upcoming,#linkWarn){display:none!important}
+#waiting{padding:2rem 1rem;background:#fff;border-radius:1.35rem;text-align:center;color:var(--muted)}
+#linkWarn,#syncWarn,#conflict{font-size:.92rem;line-height:1.35;background:#fff4d9;color:#794406;padding:.65rem 1rem;flex-shrink:0}
+#linkWarn{margin-bottom:1rem;border-radius:12px}
+#forget{margin-top:1.35rem;font-size:.9rem;color:#53647e;text-decoration:underline;text-underline-offset:3px;padding:.45rem 0}
+#join{width:min(92vw,25rem);background:white;overflow:auto}
+#join::backdrop{background:#e8effbd9;backdrop-filter:blur(8px)}
+#joinForm{padding:clamp(1.2rem,5vw,2rem)}
+#joinForm .welcome{display:flex;align-items:center;gap:.75rem;margin-bottom:1.55rem}
+.welcome span,.welcome b{display:block}
+.welcome b{font-size:1.13rem;letter-spacing:-.035em}
+.welcome span{font-size:.86rem;color:var(--muted)}
+#enterTitle{font-size:1.65rem;letter-spacing:-.04em;margin:0}
+#joinForm p{margin:.4rem 0 1.2rem;color:var(--muted);font-size:.95rem;line-height:1.48}
+#joinForm label{font-weight:700;font-size:.95rem}
+.pin{display:flex;border-radius:12px;border:1px solid #bccce2;background:#f8fafd;margin-top:.4rem}
+.pin:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px #1d68e716}
+.pin input{min-width:0;font:inherit;flex:1;border:0;outline:none;background:none;color:inherit;padding:.85rem .95rem;font-size:1rem}
+.pin button{color:var(--brand);padding:.5rem .8rem;font-weight:700;font-size:.86rem}
+#joinButton{width:100%;margin-top:1.2rem;background:var(--brand)}
+#joinMsg:not(:empty){display:block;color:#953b20;margin-top:.7rem;font-size:.9rem}
+:is(#mark,#undo,#joinButton):disabled{opacity:.6;cursor:wait}
+
+.titleGroup{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;min-width:0}
+#connect{display:inline-flex;align-items:center;gap:.38rem;font-size:.875rem;font-weight:700;color:#51617a;line-height:1.25}
+#connect:before{content:"";width:.49rem;height:.49rem;border-radius:50%;background:currentColor}
+#connect[data-state=ok]{color:#006e54}
+#connect[data-state=off]{color:#a63c16}
+#otherZones{margin-top:.6rem;min-height:2.65rem;width:100%;color:#415672;font-weight:700;font-size:.91rem}
+#joinForm .pin{background:white}
+#joinForm .pin input{min-height:3.08rem;font-variant-numeric:tabular-nums}
+#joinForm .pin input:not(:placeholder-shown){letter-spacing:.12em}
+#joinButton{font-size:1rem;min-height:3rem}
+#joinForm{padding-bottom:1.12rem}
+#joinForm .welcome span{font-size:.935rem}
+#joinForm .welcome b{font-size:1.23rem}
+#joinForm .welcome{margin-bottom:1.3rem}
+body.loading .intro{opacity:.65}
+#linkWarn,#syncWarn{font-weight:700}
+@media(max-width:430px){#connect{font-size:.825rem}.titleGroup{gap:.12rem}}
+#serverInfo{margin-top:.8rem;display:flex;gap:.45rem;align-items:center;color:#566480;font-size:.88rem;line-height:1.4}
+#serverInfo[data-online=yes]{color:#006e54}
+#serverInfo[data-online=yes]::before{content:"";flex:none;width:.46rem;height:.46rem;background:currentColor;border-radius:50%}
+#serverInfo[data-online=no]{color:#9f4611}
+
 /* Staff controls */
 .intro{gap:1.3rem}
 .workTools,.workBtn,.soundHint,.schoolSymbol,.schoolActions,.schoolDone,.schoolPreview,.schoolFoot,.lengthOptions,.planNote{display:flex;align-items:center}
@@ -468,7 +515,7 @@ body.loading #schools{display:none}
 }
 </style>
 </head>
-<body>
+<body class="loading">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -502,7 +549,7 @@ body.loading #schools{display:none}
 </header>
 <main class="frame">
  <div class="intro">
-   <h1>Çorap takibi</h1>
+   <div class="titleGroup"><h1>Çorap takibi</h1><span id="connect" role="status">Bağlanıyor…</span></div>
    <div class="workTools">
      <button type="button" class="workBtn" id="settingsKey" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg>Çorap ayarları</button>
      <button type="button" class="workBtn" id="schoolAdd" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Okul ekle</button>
@@ -512,6 +559,8 @@ body.loading #schools{display:none}
      <div class="time" title="Türkiye saati"><span class="pulse" aria-hidden="true"></span><time id="time"></time></div>
    </div>
  </div>
+ <p id="waiting" role="status">Alan bilgileri alınıyor…</p>
+ <div hidden id="linkWarn" role="alert"></div>
  <div class="soundHint" id="soundHint" hidden role="status"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span id="soundNote"></span></div>
  <section id="schools" aria-label="Okul grupları" hidden>
    <div id="schoolList"></div>
@@ -523,6 +572,19 @@ body.loading #schools{display:none}
    <section id="call" class="panel" aria-label="Çıkış"></section>
  </div>
  <div id="changes" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+ <dialog id="join" aria-labelledby="enterTitle">
+  <form id="joinForm" autocomplete="off">
+   <div class="welcome"><img alt="" src="logo.svg" width="48" height="48"><div><b>ZeplinX</b><span>Çorap takibi</span></div></div>
+   <h2 id="enterTitle">Soft Play ekip girişi</h2>
+   <p>Ekip kodunu bir kez gir. Çoraplar, okul grupları ve anonslar tüm Soft Play ekranlarında güncel kalsın.</p>
+   <label for="code">Ekip kodu</label>
+   <div class="pin"><input id="code" type="password" inputmode="numeric" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ekip kodunu gir"><button type="button" id="reveal">Göster</button></div>
+   <div id="serverInfo" role="status"></div>
+   <span id="joinMsg" role="status"></span>
+   <button id="joinButton" class="announce">Ekibe bağlan</button>
+   <button type="button" id="otherZones">Diğer alanlar</button>
+  </form>
+ </dialog>
  <div id="warning" role="alert" hidden></div>
  <section id="readout" class="scriptPanel" aria-labelledby="readHeading">
    <div class="scriptHead">
@@ -612,13 +674,16 @@ body.loading #schools{display:none}
    <button type="button" class="square close" aria-label="Ayarları kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
  </div>
  <p id="settingsScope"></p>
+ <p id="syncWarn" role="alert" hidden></p>
+ <p id="conflict" role="status" hidden>Alan güncellendi. Kaydetmeden önce renkleri tekrar kontrol et.</p>
  <div class="subnav"><button id="stockTab">Stok</button><button id="hoursTab">Renkler</button><button id="logTab">Anons geçmişi</button></div>
  <div id="settingsView" tabindex="0" role="region" aria-label="Alan ayarları">
    <section id="stockPane" class="subbody">
-    <p>Stok durumunu değiştirmek için renge dokun ve kaydet. Yeni renkler sonraki gruplara uygulanır. Stok gece yarısı sıfırlanır.</p>
+    <p>Biten renge dokun ve kaydet. Sonraki gruplar stoktaki renklere geçer. Stok gece yarısı sıfırlanır.</p>
     <div id="stockList"></div><small id="stockAlert" role="alert"></small>
     <label id="includeBox"><input type="checkbox" id="includeNow"> <b id="nowGroup"></b><br>Yalnızca bu gruba henüz çorap vermediysen seç.</label>
     <div id="preview"></div>
+    <button type="button" id="forget">Bu cihazın ekip bağlantısını kes</button>
    </section>
    <section id="logPane" class="subbody" hidden><p>Son 7 gün · Çıkış saati ve “Anons yaptım” kaydı. İşaret yoksa anonsun yapılıp yapılmadığını görevliye sor.</p><div id="logRows"></div></section>
    <table id="hoursPane" class="colorTable" hidden>
@@ -779,7 +844,7 @@ function makeBellQueue(ctx,schedule,isDone,extras=()=>[]){
   return {sync,preview,clear,close(){clear();stop(sample);sample=null}};
 }
 // One audio context per tab. Access to scheduling is exclusive across tabs where Web Locks is available.
-function setupBell({schedule,isDone,extras=()=>[],hint}){
+function setupBell({schedule,isDone,extras=()=>[],nowMs=()=>Date.now(),hint}){
  const key='zeplinx-corap-zil-v2';
  const Audio=window.AudioContext||window.webkitAudioContext;
  let ctx=null,queue=null,owner=null,away=false,lastAuto=0,ran=false;
@@ -796,7 +861,7 @@ function setupBell({schedule,isDone,extras=()=>[],hint}){
   owner=ticket;
   const lead=()=>{
    if(owner!==ticket||!enabled())return;
-   ticket.leader=true;queue.sync(Date.now(),true);
+   ticket.leader=true;queue.sync(nowMs(),true);
   };
   if(navigator.locks?.request){
    navigator.locks.request(key,{signal:ticket.cancel.signal},async lock=>{
@@ -851,7 +916,7 @@ function setupBell({schedule,isDone,extras=()=>[],hint}){
  const pause=()=>{away=true;leave()};
  const restore=()=>{
   away=false;
-  if(enabled()){state();if(owner?.leader)queue.sync(Date.now(),true)}
+  if(enabled()){state();if(owner?.leader)queue.sync(nowMs(),true)}
   else {lastAuto=0;recover(false)}
  };
  const interact=()=>{if(!enabled())recover(true)};
@@ -915,34 +980,11 @@ function setupInstall(notify){
 const {at,hm,names,slots,events,duration}=Schedule;
 const el=id=>document.getElementById(id);
 const icon=id=>'<svg class="ic" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
-const prefix='softplay-socks-v1/';
-const memory=new Map();
+
 let lastDay='', latest=null, lastView='', speechKey='';
 function warnStorage(){
   el('warning').hidden=false;
   el('warning').textContent='Tarayıcı kayıt izni vermedi. Seçimler bu sayfa kapanana kadar geçerli.';
-}
-function fetchLocal(key){
-  if(memory.has(key))return memory.get(key);
-  try{return localStorage.getItem(prefix+key)}catch{warnStorage();return null}
-}
-function save(key,value){
-  try{
-    if(value===null)localStorage.removeItem(prefix+key);
-    else localStorage.setItem(prefix+key,String(value));
-    memory.delete(key);
-  }catch{memory.set(key,value);warnStorage()}
-}
-function cleanup(day){
-  const cutoff=new Date(Date.parse(day)-6*86400000).toISOString().slice(0,10);
-  const before=key=>key.endsWith('/schools')?key.slice(0,10)<day:key.slice(0,10)<cutoff;
-  try{
-    for(let i=localStorage.length-1;i>=0;--i){
-      const key=localStorage.key(i);
-      if(key?.startsWith(prefix)&&before(key.slice(prefix.length)))localStorage.removeItem(key);
-    }
-  }catch{warnStorage()}
-  for(const k of memory.keys())if(before(k))memory.delete(k);
 }
 const areaKey='zeplinx-selected-zone';
 function readZone(){
@@ -950,22 +992,276 @@ function readZone(){
   catch{return Announcements.getZone('soft')}
 }
 let zone=readZone();
-const rowKey=(day,r)=>day+'/'+(zone.id==='soft'?'':zone.id+'/')+r.start;
+// Shared Soft Play state is authoritative on the server. The other areas keep v3.7 storage.
+const endpoint="https://softplay-ekip.beratsimsek705.workers.dev/api/ekip",teamKey='zeplinx-soft-session-38',prefix='softplay-socks-v1/';
+const snapshots=new Map(),fallback=new Map();
+const shared=()=>zone.id==='soft';
+let offset=0;
+const appNow=()=>Date.now()+(shared()?offset:0);
+const appDate=()=>new Date(appNow());
+const group=()=>at(appDate()).today+'/'+zone.id;
+const rowKey=(day,r)=>day+'/'+zone.id+'/'+r.start;
+function localRead(key){
+ if(fallback.has(key))return fallback.get(key);
+ try{return localStorage.getItem(prefix+key)}catch{warnStorage();return null}
+}
+function localSet(key,v){
+ try{
+  if(v==null)localStorage.removeItem(prefix+key);
+  else localStorage.setItem(prefix+key,String(v));
+  fallback.delete(key);
+ }catch{fallback.set(key,v);warnStorage()}
+}
+function clearOld(today){
+ const cutoff=new Date(Date.parse(today)-6*86400000).toISOString().slice(0,10);
+ const old=k=>k.slice(0,10)<(k.endsWith('/schools')?today:cutoff);
+ try{
+  for(let i=localStorage.length-1;i>=0;i--){
+   const k=localStorage.key(i);
+   if(k?.startsWith(prefix)&&old(k.slice(prefix.length)))localStorage.removeItem(k);
+  }
+ }catch{warnStorage()}
+ for(const k of fallback.keys())if(old(k))fallback.delete(k);
+}
+function fetchLocal(key){
+ const [date,area,...rest]=key.split('/');
+ if(area!=='soft'){
+  const value=localRead(key);
+  if(rest[0]!=='schools')return value;
+  try{const items=JSON.parse(value||'[]');return Array.isArray(items)?items:[]}catch{return []}
+ }
+ // Never mix pre-upgrade local marks or schools into the shared day.
+ return snapshots.get(date+'/'+area)?.[rest.join('/')]??null;
+}
+function readToken(){try{return localStorage.getItem(teamKey)||''}catch{return ''}}
+let token=readToken(),synced='',revision=-1,online=false,busy=false,request=null,notice='',writeFailed=false;
+let lastPoll=0,failures=0,lastContact=0;
+function writeToken(value){
+ token=value;
+ try{if(value)localStorage.setItem(teamKey,value);else localStorage.removeItem(teamKey)}catch{warnStorage()}
+}
+const hasData=()=>!shared()||!!token&&synced===group();
+const ready=()=>!shared()||hasData()&&online;
+const isDirty=()=>!!editor&&(editor.out!==editor.original||editor.colors.some((x,i)=>editor.initial[i]!==x));
+function showStatus(text=''){
+ notice=shared()?text:'';
+ const set=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
+ const wait=!ready()||busy;
+ for(const id of ['mark','undo','zone','schoolAdd','settingsKey','openPlan'])if(el(id))
+  el(id).disabled=id==='zone'?busy:['settingsKey','openPlan'].includes(id)?!hasData()||busy:wait;
+ if(editor){
+  el('saveColors').disabled=wait||!isDirty();
+  set('saveColors',busy?'Kaydediliyor…':'Kaydet');
+  el('settingsView').inert=busy;
+  el('useDefaults').disabled=wait||!el('useDefaults').dataset.active;
+  el('settings').querySelector('.close').disabled=busy;
+ }
+ el('forget').hidden=!shared();
+ for(const id of ['linkWarn','syncWarn']){set(id,notice);el(id).hidden=!notice}
+ const working=hasData();
+ document.body.classList.toggle('loading',!working);
+ el('waiting').hidden=working;
+ set('waiting',working?'':notice||'Soft Play kayıtları alınıyor…');
+ el('connect').dataset.state=!shared()?'local':ready()?'ok':notice?'off':'wait';
+ set('connect',!shared()?'Bu cihaz':busy?'Kaydediliyor…':ready()?'Ekip bağlı':notice?'Bağlantı yok':'Bağlanıyor…');
+}
+function resetSession(msg=''){
+ request?.abort();request=null;
+ synced='';revision=-1;online=false;busy=false;writeFailed=false;
+ snapshots.clear();closeColors();schools.dismiss();
+ for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='join')d.close();
+ el('code').value='';el('code').type='password';el('reveal').textContent='Göster';
+ el('joinMsg').textContent=msg;el('joinButton').disabled=false;
+ if(shared()&&!token){
+  if(!el('join').open)el('join').showModal();
+  el('code').focus({preventScroll:true});checkService();
+ }else if(el('join').open)el('join').close();
+ tick(true);showStatus();
+}
+el('join').oncancel=e=>e.preventDefault();
+el('reveal').onclick=()=>{
+ const show=el('code').type==='password';
+ el('code').type=show?'text':'password';el('reveal').textContent=show?'Gizle':'Göster';
+};
+el('joinForm').onsubmit=e=>{
+ e.preventDefault();
+ if(request)return;
+ const code=el('code').value.replace(/[\s-]/g,'');
+ if(!code){el('joinMsg').textContent='Ekip kodunu gir.';return}
+ el('joinButton').disabled=true;el('joinMsg').textContent='Kontrol ediliyor…';
+ pull(undefined,code);
+};
+el('otherZones').onclick=()=>{if(!request)el('zone').click()};
+el('forget').onclick=()=>{
+ if(shared()&&!busy&&confirm('Bu cihazda yeniden ekip kodu gerekecek. Çıkış yapılsın mı?')){
+  writeToken('');resetSession();
+ }
+};
+function applyState(id,row,ownWrite){
+ const before=snapshots.get(id)||{};
+ const replaceEditor=editor&&isDirty()&&[...new Set([...Object.keys(before),...Object.keys(row.data)])].some(k=>
+  (k==='out'||/\/(color|prior)$/.test(k))&&before[k]!==row.data[k]);
+ for(const old of row.history||[])snapshots.set(old.day+'/'+zone.id,{...old.data,seen:'1'});
+ snapshots.set(id,row.data);synced=id;revision=row.rev;
+ if(editor&&ownWrite)closeColors();
+ else if(editor){
+  if(!isDirty()||replaceEditor){
+   const initial=slots.map(r=>shade(latest.today,r)),out=stockOf(latest.today);
+   Object.assign(editor,{initial,base:initial.slice(),colors:initial.slice(),out,original:out,manual:new Set(),reset:false,include:null});
+   el('stockAlert').textContent='';
+   if(replaceEditor)el('conflict').hidden=false;
+  }
+  editor.rev=row.rev;
+ }
+ tick(true);
+}
+function retry(s){
+ if(!shared())return;
+ online=false;failures++;
+ const text=s||'Bağlantı kesildi. Yeniden bağlanılıyor…';
+ if(el('join').open)el('joinMsg').textContent=text;
+ showStatus(text+(synced===group()?' Son bilgiler gösteriliyor.':''));
+}
+// Only rebase an operation when the same fields (and their dependencies) did not change.
+function independent(p,base,next){
+ if(!base||!next)return false;
+ if(p.school){
+  const lookup=x=>(x.schools||[]).find(g=>g.id===p.school.id);
+  return JSON.stringify(lookup(base))===JSON.stringify(lookup(next));
+ }
+ if('out' in p){
+  return [...new Set([...Object.keys(base),...Object.keys(next)])].every(k=>
+    !(k==='out'||/\/(color|prior)$/.test(k))||base[k]===next[k]);
+ }
+ const name=Object.keys(p)[0].split('/')[0]+'/';
+ return ['color','done','at'].every(f=>base[name+f]===next[name+f]);
+}
+async function pull(update,code){
+ if(!shared())return;
+ if(!token&&!code){if(!el('join').open)resetSession();return}
+ if(busy||(!update&&request))return;
+ if(update)request?.abort();
+ const id=group(),job=request=new AbortController();
+ const payload={zone:'soft',day:id.slice(0,10),history:synced!==id,rev:revision,update,...(code?{code}:{token})};
+ if(update){busy=true;payload.slot=at(appDate()).current?.idx??null;showStatus()}
+ if(id!==synced)showStatus();
+ const active=()=>request===job&&id===group();
+ const timeout=setTimeout(()=>job.abort(),9500);
+ lastPoll=Date.now();
+ try{
+  for(let attempt=0;attempt<4;attempt++){
+   const start=Date.now();
+   const resp=await fetch(endpoint,{method:'POST',body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:job.signal});
+   if(!active())return false;
+   if(resp.status===429){retry('Çok fazla deneme yapıldı. 10 dakika sonra tekrar dene.');return false}
+   if(!resp.ok&&![403,409,422].includes(resp.status))throw Error();
+   const row=await resp.json();
+   if(!active()||job.signal.aborted)return false;
+   if(resp.status===403){
+    if(row?.error!=='auth')throw Error();
+    writeToken('');resetSession(code?'Kod hatalı. Tekrar dene.':'Lütfen ekip kodunu yeniden gir.');return false;
+   }
+   if(resp.status===422){
+    if(row.error==='clock'){retry('Cihazın tarihini ve saatini kontrol et.');return false}
+    if(update?.school)notify('Okul bilgilerini kontrol et.');
+    else if(editor)el('conflict').hidden=false;
+    else notify('Anons süresi değişti. Kayıt yapılmadı.');
+    tick(true);return false;
+   }
+   if(!Number.isSafeInteger(row.rev)||row.rev<0||(!row.data&&(synced!==id||row.rev!==revision))||(code&&!row.token))throw Error();
+   if(resp.status===409&&attempt<3&&row.rev>payload.rev&&update&&independent(update,snapshots.get(id),row.data)){
+    payload.rev=row.rev;continue;
+   }
+   if(row.token)writeToken(row.token);
+   if(el('join').open){el('join').close();el('code').value=''}
+   let drift=false;
+   if(Number.isSafeInteger(row.now)&&Date.now()-start<2800){
+    const ms=row.now-Math.round((Date.now()+start)/2);
+    if(Math.abs(ms-offset)>1200&&at(new Date(Date.now()+ms)).today===payload.day){offset=ms;drift=true}
+   }
+   online=true;lastContact=Date.now();failures=0;
+   if(row.data&&(synced!==id||row.rev!==revision||update))applyState(id,row,update&&resp.ok);
+   else if(drift)tick(true);
+   if(update){
+    if(resp.status===409){
+     if(editor)el('conflict').hidden=false;
+     else notify('Başka bir cihaz kaydetti. Son durumu kontrol et.');
+    }else notify('Ekiple paylaşıldı.');
+   }else if(writeFailed)notify('Bağlantı geri geldi. Son kaydı kontrol et.');
+   writeFailed=false;showStatus();return resp.ok;
+  }
+ }catch{
+  if(!active())return false;
+  writeFailed=!!update||writeFailed;
+  retry(code?'Bağlantı kurulamadı. Tekrar dene.':writeFailed?'Kayıt doğrulanamadı. Yeniden bağlanılıyor…':undefined);
+  return false;
+ }finally{
+  clearTimeout(timeout);
+  if(request===job){
+   request=null;busy=false;el('joinButton').disabled=false;showStatus(notice);
+   if(id!==group())pull();
+  }
+ }
+}
+function commitLocal(update){
+ const s=at(appDate()),base=group()+'/';
+ if(update.school){
+  const rows=fetchLocal(base+'schools');
+  const next=updateSchools(rows,update.school,{min:Math.floor(s.sec/60),time:s.time+':'+s.seconds});
+  if(!next)return false;
+  localSet(base+'schools',next.length?JSON.stringify(next):null);
+ }else{
+  for(const [key,v] of Object.entries(update)){
+   localSet(base+key,v);
+   if(key.endsWith('/done'))localSet(base+key.replace('/done','/at'),v?s.time+':'+s.seconds:null);
+  }
+  if(editor)closeColors();
+ }
+ tick(true);notify('Bu cihazda kaydedildi.');return true;
+}
+function sendShared(update){
+ if(!shared())return commitLocal(update);
+ if(!ready()||busy){if(!busy)pull();return false}
+ return pull(update);
+}
+function changeConnection(){
+ request?.abort();request=null;synced='';revision=-1;online=false;busy=false;writeFailed=false;failures=0;
+ snapshots.clear();
+ if(!shared()&&el('join').open){el('join').close();el('code').value=''}
+ showStatus();if(shared())pull();
+}
+async function checkService(){
+ if(!shared()||token||!el('join').open||request)return;
+ const check=new AbortController(),timer=setTimeout(()=>check.abort(),7300);
+ const info=el('serverInfo');
+ info.textContent='Sunucu kontrol ediliyor…';
+ try{
+  const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:check.signal,
+   body:JSON.stringify({zone:'soft',day:at(appDate()).today,probe:true})});
+  const data=await res.json();
+  if(!res.ok||!data.ready||data.version!=='3.8')throw Error();
+  info.textContent='Ekip sunucusu hazır';info.dataset.online='yes';
+ }catch{info.textContent='Sunucuya ulaşılamadı. İnternet bağlantısını kontrol et.';info.dataset.online='no'}
+ finally{clearTimeout(timer)}
+}
+
 let textIndex=0, textSlot='';
 const selectZone=next=>{
+  if(busy)return;
   zone=next; textIndex=0; textSlot='';
   closeColors();schools.dismiss();
   if(el('zonePicker').open)el('zonePicker').close();
+  changeConnection();
   tick(true);
 };
 el('zone').onclick=()=>{
   el('zoneList').innerHTML=Announcements.zones.map(z=>'<button type="button" class="choice" data-zone="'+z.id+'" aria-pressed="'+(z.id===zone.id)+'"><span>'+z.label+
-    (z.id==='toddler'?'<small>'+z.spoken+'</small>':'')+'</span>'+(z.id===zone.id?icon('check'):'')+'</button>').join('');
+    '<small>'+(z.id==='soft'?'Ortak kayıt':'Bu cihaz')+'</small>'+'</span>'+(z.id===zone.id?icon('check'):'')+'</button>').join('');
   el('zonePicker').showModal();
 };
 el('zoneList').onclick=ev=>{
   const btn=ev.target.closest('[data-zone]');
-  if(!btn)return;
+  if(!btn||busy)return;
   const next=Announcements.getZone(btn.dataset.zone);
   try{localStorage.setItem(areaKey,next.id)}catch{warnStorage()}
   selectZone(next);
@@ -1060,10 +1356,9 @@ function drawCards(s){
     const panelZone=zone;
     const toggle=el(done?'undo':'mark');
     toggle.onclick=()=>{
-      const n=at(new Date());
+      const n=at(appDate());
       if(zone===panelZone&&n.today===s.today&&n.active?.idx===s.call.idx&&shade(n.today,n.active)===exitColor){
-        save(rowKey(s.today,s.call)+'/at',done?null:n.time+':'+n.seconds);
-        save(rowKey(s.today,s.call)+'/done',done?null:'1');
+        sendShared({[s.call.start+'/done']:done?null:'1'});
       }
       tick(true);
       el(done?'mark':'undo')?.focus({preventScroll:true});
@@ -1131,7 +1426,7 @@ function updateSchools(rows,op,clock) {
 function schoolBoard({read,write,canWrite,scope}) {
  const dlg=el('schoolDialog'),form=el('schoolForm'),nameInput=el('schoolName'),entry=el('schoolIn'),end=el('schoolOut'),mins=el('schoolLength');
  let edit=null,submitting=false,viewKey='',todayRows=[],counters=[],previousDue='';
- const stamp=()=>at(new Date());
+ const stamp=()=>at(appDate());
  const context=s=>s.today+'/'+zone.id;
  const parseTime=t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)?Number(t.slice(0,2))*60+Number(t.slice(3)):NaN;
  const identifier=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -1184,7 +1479,7 @@ function schoolBoard({read,write,canWrite,scope}) {
   el('schoolScope').textContent=zone.label+' · Bugün';
   el('schoolTitle').textContent=group?'Okulu düzenle':'Okul ekle';
   el('schoolSave').textContent=group?'Kaydet':'Okulu ekle';
-  el('schoolFine').textContent=scope;
+  el('schoolFine').textContent=scope();
   el('schoolDelete').hidden=!group;
   nameInput.value=group?.name||'';
   entry.value=hm(start);
@@ -1320,31 +1615,10 @@ function schoolBoard({read,write,canWrite,scope}) {
  return {sync,dismiss,alarms:day=>cleanRows(day).filter(r=>!r.done)};
 }
 
-const schoolKey=(d,id=zone.id)=>d+'/'+id+'/schools';
-function localSchools(day){
- try{const rows=JSON.parse(fetchLocal(schoolKey(day))||'[]');return Array.isArray(rows)?rows:[]}
- catch{return []}
-}
-async function storeSchool(op,s,base){
- const selected=zone.id,k=schoolKey(s.today,selected);
- function commit(){
-  const now=at(new Date());
-  if(now.today!==s.today||zone.id!==selected)return false;
-  const rows=localSchools(s.today);
-  if(JSON.stringify(rows.find(r=>r?.id===op.id))!==JSON.stringify(base))return false;
-  const next=updateSchools(rows,op,{min:Math.floor(now.sec/60),time:now.time+':'+now.seconds});
-  if(!next)return false;
-  save(k,next.length?JSON.stringify(next):null);
-  return {add:'Okul eklendi.',edit:'Grup güncellendi.',done:'Çıkış kaydedildi.',undo:'Çıkış geri alındı.',remove:'Okul silindi.'}[op.action];
- }
- try{
-  if(navigator.locks?.request)return await navigator.locks.request(prefix+k,commit);
- }catch(err){if(err.name!=='SecurityError'&&err.name!=='NotAllowedError')throw err}
- return commit();
-}
 const schools=schoolBoard({
- read:localSchools,write:storeSchool,canWrite:()=>true,
- scope:'Bugün için bu tarayıcıya kaydedilir. Çorap saatleri değişmez.'
+ read:day=>fetchLocal(day+'/'+zone.id+'/schools')||[],
+ write:op=>sendShared({school:op}),canWrite:()=>ready()&&!busy,
+ scope:()=>shared()?'Soft Play ekibi görür. Yalnızca okul veya grup adı yaz.':'Yalnızca bu cihazda kaydedilir.'
 });
 
 function syncTime(s){
@@ -1354,14 +1628,17 @@ function syncTime(s){
   document.title=(s.closed?'Alan kapandı':s.active&&!announced(s.today,s.active)?names[shade(s.today,s.call)]+' · Anons zamanı':'Çorap Takibi')+' · ZeplinX '+zone.label;
 }
 function tick(force=false){
-  const now=new Date();
+  const now=appDate();
   const s=at(now);
   if(s.today!==lastDay){
-    cleanup(s.today);lastDay=s.today;
+    const changed=!!lastDay;lastDay=s.today;
+    clearOld(s.today);
+    if(changed){closeColors();schools.dismiss();changeConnection()}
     closeColors();
     el('date').textContent=s.date;
   }
-  if(s.sec>=690*60&&!fetchLocal(s.today+'/'+zone.id+'/seen'))save(s.today+'/'+zone.id+'/seen','1');
+
+  if(!shared()&&s.sec>=690*60&&!fetchLocal(group()+'/seen'))localSet(group()+'/seen','1');
   latest=s;
   const key=[s.today,s.current?.idx,s.active?.idx,s.call.idx,s.callTomorrow,s.giveTomorrow,s.allDone].join('/');
   if(force||key!==lastView){
@@ -1369,6 +1646,7 @@ function tick(force=false){
     drawCards(s);drawText(s);drawNext(s);
     if(el('plan').open)drawPlan(s);
     if(dialog.open)refreshColors(s);
+    showStatus(notice);
   }
   syncTime(s);
   const dueSchools=schools.sync(s,force);
@@ -1448,7 +1726,7 @@ function planStock(s){
  for(const r of slots){
   if(r.start*60<=s.sec&&e.include!==r.idx||e.manual.has(r.idx))continue;
   const prior=fetchLocal(rowKey(s.today,r)+'/prior');
-  if(prior!==null&&/^[0-5]$/.test(prior))e.colors[r.idx]=Number(prior);
+  if(!e.reset&&prior!==null&&/^[0-5]$/.test(prior))e.colors[r.idx]=Number(prior);
  }
  const first=slots.find(r=>r.start*60>s.sec||r===s.current&&e.include===r.idx);
  if(e.out===e.original&&e.include===null){e.colors=e.base.slice();refreshColors(s);return}
@@ -1457,9 +1735,10 @@ function planStock(s){
    const c=e.colors[r.idx];
    const occupied=n=>slots.slice(0,r.idx).some(a=>a.exit>r.start&&pieces(e.colors[a.idx]).some(x=>pieces(n).includes(x)));
    if(!unavailable(c,e.out)&&(!occupied(c)||e.out===e.original&&e.original===''))continue;
-   const options=[4,0,1,2,3].filter(x=>!unavailable(x,e.out));
+   const options=[...new Set([r.color,4,0,1,2,3])].filter(x=>!unavailable(x,e.out));
    const best=options.find(n=>!occupied(n)&&!slots.slice(r.idx+1,r.idx+3).some(a=>!unavailable(e.colors[a.idx],e.out)&&pieces(e.colors[a.idx]).includes(n)));
-   e.colors[r.idx]=best??options.find(n=>!occupied(n))??options[0];
+   const lastUsed=n=>slots.slice(0,r.idx).reduce((last,a)=>pieces(e.colors[a.idx]).includes(n)?a.idx:last,-1);
+   e.colors[r.idx]=best??options.find(n=>!occupied(n))??options.sort((a,b)=>lastUsed(a)-lastUsed(b))[0];
   }
  }
  refreshColors(s);
@@ -1468,14 +1747,14 @@ el('stockList').onclick=ev=>{
  const b=ev.target.closest('[data-stock]');
  if(!b||!editor)return;
  const i=b.dataset.stock;
- const out=editor.out.includes(i)?editor.out.replace(i,''):editor.out+i;
+ const out=editor.out.includes(i)?editor.out.replace(i,''):[...editor.out,i].sort().join('');
  if(out.length===5){el('stockAlert').textContent='En az bir renk seçili kalmalı.';return}
  el('stockAlert').textContent='';
  editor.out=out;
- planStock(at(new Date()));
+ planStock(at(appDate()));
 };
 el('includeNow').onchange=()=>{
- const s=at(new Date());editor.include=el('includeNow').checked?s.current?.idx:null;planStock(s)
+ const s=at(appDate());editor.include=el('includeNow').checked?s.current?.idx:null;planStock(s)
 };
 
 function openColors(){
@@ -1484,11 +1763,13 @@ function openColors(){
   const s=latest;
   const initial=slots.map(r=>shade(s.today,r));
   const out=stockOf(s.today);
-  editor={day:s.today,zone,initial,manual:new Set(),colors:initial.slice(),base:initial.slice(),original:out,out,include:null,current:s.current?.idx};
+  if(!hasData()||busy){notify('Alan bilgileri alınıyor. Tekrar dene.');return}
+  el('conflict').hidden=true;
+  editor={rev:revision,day:s.today,zone,initial,manual:new Set(),colors:initial.slice(),base:initial.slice(),original:out,out,include:null,current:s.current?.idx};
   el('stockAlert').textContent='';
   el('stockList').innerHTML=names.slice(0,5).map((_,i)=>'<button data-stock="'+i+'">'+colorText(i)+'<b></b></button>').join('');
   el('settingsZone').textContent=zone.label+' · Bugün';
-  el('settingsScope').textContent=s.date+' · Yalnızca bu tarayıcıda geçerli.';
+  el('settingsScope').textContent=s.date+(shared()?' · Soft Play ekibiyle paylaşılır.':' · Yalnızca bu cihazda geçerli.');
   const opts=names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
   el('settingsRows').innerHTML=slots.map(r=>
     '<tr><th scope="row">'+period(r)+'</th><td><div class="colorSelect">'+swatch(initial[r.idx])+
@@ -1523,7 +1804,8 @@ function refreshColors(s){
     row.classList.toggle('past',locked);
     row.classList.toggle('current',s.current===r);
   }
-  el('saveColors').disabled=!dirty;
+  el('saveColors').disabled=!dirty||busy||!ready();
+  el('useDefaults').dataset.active=custom?'yes':'';
   el('useDefaults').disabled=!custom;
   // A group is still inside until its exit time. Mixed socks share two colors.
   const parts=c=>c===5?[0,4]:[c];
@@ -1548,48 +1830,51 @@ function refreshColors(s){
 el('settingsRows').onchange=e=>{
   const field=e.target;
   if(!editor||field.tagName!=='SELECT')return;
-  const i=Number(field.dataset.index), c=Number(field.value),s=at(new Date());
+  const i=Number(field.dataset.index), c=Number(field.value),s=at(appDate());
   if(editor.fields[i]===field&&names[c]&&editable(s,slots[i])){editor.manual.add(i);editor.base[i]=editor.colors[i]=c;}
   refreshColors(s);
 };
 el('useDefaults').onclick=()=>{
-  if(!editor)return;
-  const s=at(new Date());
-  editor.out='';editor.include=null;editor.reset=true;
+  if(!editor||busy)return;
+  const s=at(appDate());
+  editor.out='';editor.include=null;editor.reset=true;editor.manual.clear();
   for(const r of slots)if(r.start*60>s.sec&&editable(s,r))editor.base[r.idx]=editor.colors[r.idx]=r.color;
   refreshColors(s);
 };
 el('saveColors').onclick=()=>{
-  const s=at(new Date());
+  if(busy||!ready())return;
+  const s=at(appDate());
   if(!editor||editor.day!==s.today||editor.zone!==zone){
     closeColors();tick(true);return;
   }
   const {initial,colors}=editor;
   const changed=slots.filter(r=>colors[r.idx]!==initial[r.idx]);
-  if(stockOf(s.today)!==editor.original||editor.current!==s.current?.idx&&editor.out!==editor.original||changed.some(r=>!editable(s,r)||shade(s.today,r)!==initial[r.idx])){
+  if(stockOf(s.today)!==editor.original||editor.current!==s.current?.idx||changed.some(r=>!editable(s,r)||shade(s.today,r)!==initial[r.idx])){
     closeColors();tick(true);notify('Çizelge değişti. Renkleri yeniden kontrol et.');return;
   }
-  save(stockKey(s.today),editor.out||null);
+  const patch={out:editor.out||null};
+  const put=(key,val)=>{patch[key.split('/').slice(-2).join('/')]=val};
   for(const r of slots){
     const key=rowKey(s.today,r)+'/prior';
-    if(editor.manual.has(r.idx)||editor.reset&&r.start*60>s.sec||!editor.out&&r.start*60>s.sec)save(key,null);
+    if(editor.manual.has(r.idx)||editor.reset&&r.start*60>s.sec)put(key,null);
+    else if(!editor.out&&r.start*60>s.sec&&fetchLocal(key)!==null)put(key,null);
     else if(changed.includes(r)&&editor.out!==editor.original){
-      if(!editor.out)save(key,null);
-      else if(fetchLocal(key)===null)save(key,String(initial[r.idx]));
+      if(!editor.out)put(key,null);
+      else if(fetchLocal(key)===null)put(key,String(initial[r.idx]));
     }
   }
   for(const r of changed){
     const c=colors[r.idx];
-    save(rowKey(s.today,r)+'/color',c===r.color?null:String(c));
+    put(rowKey(s.today,r)+'/color',c===r.color?null:String(c));
   }
-  closeColors();tick(true);
-  notify(zone.label+' için bugünkü renkler güncellendi.');
+  sendShared(patch);
 };
 dialog.addEventListener('close',()=>{if(!dialog.open)editor=null});
 for(const dialog of document.querySelectorAll('dialog')){
+  if(dialog.id==='join')continue;
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('click',ev=>{
-    if(ev.target===dialog&&!(dialog.id==='schoolDialog'&&el('schoolSave').disabled)){
+    if(ev.target===dialog&&!(dialog.id==='schoolDialog'&&el('schoolSave').disabled)&&!(busy&&dialog.id==='settings')){
       const rect=dialog.getBoundingClientRect();
       if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom)dialog.close();
     }
@@ -1605,32 +1890,49 @@ document.addEventListener('fullscreenchange',()=>{
   const label=expanded?'Tam ekrandan çık':'Tam ekran';
   el('full').title=label;el('full').setAttribute('aria-label',label);el('full').innerHTML=icon(expanded?'exitfull':'full');
 });
+dialog.addEventListener('cancel',ev=>{if(busy)ev.preventDefault()});
 window.addEventListener('storage',e=>{
-  if(!e.key||e.key===areaKey){selectZone(readZone());return}
-  if(e.key.startsWith(prefix)){
-    if(editor&&stockOf(editor.day)!==editor.original)closeColors();
-    if(editor&&slots.some(r=>editor.colors[r.idx]!==editor.initial[r.idx]&&shade(editor.day,r)!==editor.initial[r.idx])){
-      closeColors();notify('Renkler başka bir pencerede değişti. Yeniden kontrol et.');
-    }
-    tick(true);
+ if(!e.key||e.key===teamKey){
+  const next=readToken();
+  if(next!==token){
+   token=next;
+   if(shared()){resetSession();if(token)pull()}
   }
+ }
+ if(!e.key||e.key===areaKey)selectZone(readZone());
+ else if(!shared()&&e.key.startsWith(prefix)){
+  if(editor&&(stockOf(editor.day)!==editor.original||slots.some(r=>shade(editor.day,r)!==editor.initial[r.idx]))){
+   closeColors();notify('Renkler başka bir pencerede değişti. Yeniden kontrol et.');
+  }
+  tick(true);
+ }
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){
-  const next=readZone();
-  if(next!==zone&&el('warning').hidden)selectZone(next);
-  else tick(true);
-}});
-window.addEventListener('pageshow',()=>tick(true));
-window.addEventListener('focus',()=>tick());
+function resume(){
+ const next=readZone();
+ if(next!==zone&&el('warning').hidden)selectZone(next);
+ else{tick(true);if(shared()&&token)pull()}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
+for(const event of ['pageshow','focus','online'])window.addEventListener(event,resume);
+window.addEventListener('offline',()=>{if(shared()&&token)retry()});
 setupInstall(notify);
-bell=setupBell({schedule:Schedule,isDone:announced,extras:day=>schools.alarms(day),
+bell=setupBell({schedule:Schedule,nowMs:appNow,isDone:(day,r)=>!hasData()||announced(day,r),extras:day=>hasData()?schools.alarms(day):[],
  hint:msg=>{
   el('soundNote').textContent=msg;
   el('soundHint').hidden=!msg;
  }
 });
-function update(){try{tick()}finally{setTimeout(update,1025-Date.now()%1000)}}
-update();
+function update(){try{tick()}finally{setTimeout(update,1025-appNow()%1000)}}
+update();pull();
+setInterval(()=>{
+ if(!token||!shared()||busy)return;
+ const s=at(appDate()),now=Date.now();
+ // Three seconds for a visible workstation. Recheck immediately on return to foreground.
+ const interval=!online?Math.min(30000,3000*2**Math.min(4,Math.max(0,failures-1))):document.hidden?12000:
+   s.sec<9*3600||s.sec>=22*3600?30000:3000;
+ if(online&&now-lastContact>interval+11500)retry();
+ if(now<lastPoll||now-lastPoll>=interval-80)pull();
+},1000);
 })();
 
 </script>
