@@ -388,6 +388,16 @@ body.loading .intro{opacity:.65}
 #serverInfo[data-online=yes]::before{content:"";flex:none;width:.46rem;height:.46rem;background:currentColor;border-radius:50%}
 #serverInfo[data-online=no]{color:#9f4611}
 
+#zoneName{display:block;color:#175fb7;font-size:.95rem}
+#settings .subnav button{flex:1;padding:.7rem .1rem}
+#devicePane:not([hidden]){display:grid;gap:.65rem;padding-block:1rem}
+#devicePane button{display:flex;align-items:center;gap:.65rem;width:100%;height:auto;min-height:46px;padding:.75rem 1rem;justify-content:flex-start;margin:0;font-size:1rem;border-radius:.8rem;background:#f1f6fc;color:#164d91;font-weight:700;text-decoration:none}
+#devicePane #forget{color:#b62929;background:#fff2f2}
+#devicePane #install span{display:inline}
+.tools #settingsKey{display:flex;align-items:center;gap:.4rem;padding:.62rem .8rem;font-size:.96rem}
+#settings #stockPane{padding-top:0}
+@media(max-width:550px){.tools #settingsKey{width:auto;min-width:0}.subnav{margin-inline:.65rem}#settings .subnav button{font-size:.8rem}.workTools:has(#schoolAdd){display:flex;justify-content:flex-start}.workTools #schoolAdd{width:auto}}
+
 /* Staff controls */
 .intro{gap:1.3rem}
 .workTools,.workBtn,.soundHint,.schoolSymbol,.schoolActions,.schoolDone,.schoolPreview,.schoolFoot,.lengthOptions,.planNote{display:flex;align-items:center}
@@ -539,11 +549,11 @@ body.loading #schools{display:none}
 </svg>
 <header>
  <div class="frame bar">
-  <div class="brand"><img width="44" height="44" src="logo.svg" alt="" draggable="false"><div class="brandText"><span>ZeplinX</span><button type="button" id="zone" title="Oyun alanını değiştir" aria-haspopup="dialog"><span id="zoneName">Soft Play</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button></div></div>
-  <div class="tools">
+  <div class="brand"><img width="44" height="44" src="logo.svg" alt="" draggable="false"><div class="brandText"><span>ZeplinX</span><b id="zoneName"></b></div></div>
+  <div class="tools"><button type="button" class="workBtn" id="settingsKey" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg>Ayarlar</button>
    <div class="place"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Forum Ankara</div>
-   <button type="button" id="install" class="control" aria-label="Uygulamayı yükle" title="Uygulamayı yükle" hidden><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg><span><span class="wide">Uygulamayı </span>yükle</span></button>
-   <button type="button" class="square" id="full" aria-label="Tam ekran" title="Tam ekran"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg></button>
+   
+   
   </div>
  </div>
 </header>
@@ -551,7 +561,7 @@ body.loading #schools{display:none}
  <div class="intro">
    <div class="titleGroup"><h1>Çorap takibi</h1><span id="connect" role="status">Bağlanıyor…</span></div>
    <div class="workTools">
-     <button type="button" class="workBtn" id="settingsKey" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg>Çorap ayarları</button>
+     
      <button type="button" class="workBtn" id="schoolAdd" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Okul ekle</button>
    </div>
    <div class="today">
@@ -576,7 +586,7 @@ body.loading #schools{display:none}
   <form id="joinForm" autocomplete="off">
    <div class="welcome"><img alt="" src="logo.svg" width="48" height="48"><div><b>ZeplinX</b><span>Çorap takibi</span></div></div>
    <h2 id="enterTitle">Soft Play ekip girişi</h2>
-   <p>Ekip kodunu bir kez gir. Çoraplar, okul grupları ve anonslar tüm Soft Play ekranlarında güncel kalsın.</p>
+   
    <label for="code">Ekip kodu</label>
    <div class="pin"><input id="code" type="password" inputmode="numeric" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ekip kodunu gir"><button type="button" id="reveal">Göster</button></div>
    <div id="serverInfo" role="status"></div>
@@ -589,15 +599,12 @@ body.loading #schools{display:none}
  <section id="readout" class="scriptPanel" aria-labelledby="readHeading">
    <div class="scriptHead">
      <div class="scriptMeta">
-       <h2 id="readHeading">Uygun anonslar</h2>
+       <h2 id="readHeading">Çıkış anonsu</h2>
        <span id="cue"></span>
      </div>
      <div class="variations" id="variants" role="group" aria-label="Anons metni seç">
-       <button type="button" data-text="0" aria-pressed="true">Standart</button>
-       <button type="button" data-text="1" aria-pressed="false">Davet</button>
-       <button type="button" data-text="2" aria-pressed="false">Seans</button>
-       <button type="button" data-text="3" aria-pressed="false">Aileler</button>
-       <button type="button" data-text="4" aria-pressed="false">İkinci anons</button>
+       <button type="button" data-text="0" aria-pressed="true">1. anons</button>
+       <button type="button" data-text="1" aria-pressed="false">2. anons</button>
      </div>
    </div>
    <p id="readText"></p>
@@ -617,16 +624,16 @@ body.loading #schools{display:none}
 <div id="bubble" role="status" aria-live="polite" hidden></div>
 <dialog id="zonePicker" aria-labelledby="zoneHeading">
   <div class="dialogbar"><h2 id="zoneHeading">Oyun alanı seç</h2><button type="button" class="square close" aria-label="Alan seçimini kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-  <div class="choose"><div id="zoneList"></div><p>Bu tarayıcı seçtiğin alanı hatırlar.</p></div>
+  <div class="choose"><div id="zoneList"></div></div>
 </dialog>
 <dialog id="installInfo" aria-labelledby="installHeading">
  <div class="dialogbar"><h2 id="installHeading">Uygulamayı yükle</h2><button type="button" class="square close" aria-label="Kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
  <div class="guide">
   <div class="guideBrand"><img width="45" height="45" alt="" src="logo.svg">ZeplinX Çorap Takibi</div>
   <button type="button" id="installNow" class="announce" hidden>Şimdi yükle</button>
-  <p><b>Bilgisayarda</b> Chrome veya Edge’de adres çubuğundaki yükleme simgesini seç. Tarayıcı menüsündeki uygulama yükleme seçeneğini de kullanabilirsin.</p>
-  <p><b>Telefonda</b> Chrome menüsünden veya Safari’de Paylaş’tan “Ana ekrana ekle”yi seç.</p>
-  <p><b>Çıkış zili</b> Zil otomatik çalışır. Tarayıcı isterse ekrana bir kez dokun. İşaretlenmeyen çıkışlarda 2 ve 4 dakika sonra tekrar çalar. 21.45'ten sonra zil çalmaz. Sayfayı açık tut. Cihaz sessizdeyken veya tarayıcı uygulamayı duraklattığında zil duyulmayabilir.</p>
+  <p>Bilgisayar · Adres çubuğundan yükle.</p>
+  <p>Telefon · Menüden “Ana ekrana ekle”.</p>
+  
   <p id="swNote" hidden>Çevrimdışı hazırlık tamamlanamadı. İnternet bağlantını kontrol edip sayfayı yenile.</p>
  </div>
 </dialog>
@@ -639,7 +646,7 @@ body.loading #schools{display:none}
    <tbody id="planRows"></tbody>
   </table>
  </div>
- <div class="planNote"><span>Kapanış 21.45</span><button type="button" class="link" id="planEdit">Renkleri düzenle</button></div>
+ <div class="planNote"><span>Kapanış 21.45</span><button type="button" class="link" id="planEdit">Ayarlar</button></div>
 </dialog>
 <dialog id="schoolDialog" aria-labelledby="schoolTitle">
  <div class="dialogbar">
@@ -668,24 +675,24 @@ body.loading #schools{display:none}
    <div class="schoolFoot"><button type="button" id="schoolDelete" hidden>Sil</button><button type="button" id="schoolCancel">Vazgeç</button><button class="announce" type="submit" id="schoolSave">Okulu ekle</button></div>
  </form>
 </dialog>
-<dialog id="settings" aria-labelledby="settingsTitle" aria-describedby="settingsScope">
+<dialog id="settings" aria-labelledby="settingsTitle">
  <div class="dialogbar">
-   <div><span id="settingsZone"></span><h2 id="settingsTitle">Çorap ayarları</h2></div>
+   <div><span id="settingsZone"></span><h2 id="settingsTitle">Ayarlar</h2></div>
    <button type="button" class="square close" aria-label="Ayarları kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
  </div>
- <p id="settingsScope"></p>
+ 
  <p id="syncWarn" role="alert" hidden></p>
  <p id="conflict" role="status" hidden>Alan güncellendi. Kaydetmeden önce renkleri tekrar kontrol et.</p>
- <div class="subnav"><button id="stockTab">Stok</button><button id="hoursTab">Renkler</button><button id="logTab">Anons geçmişi</button></div>
- <div id="settingsView" tabindex="0" role="region" aria-label="Alan ayarları">
+ <div class="subnav"><button id="stockTab">Stok</button><button id="hoursTab">Renkler</button><button id="logTab">Geçmiş</button><button id="deviceTab">Cihaz</button></div>
+ <div id="settingsView" tabindex="0" role="region" aria-label="Alan ayarları"><section id="devicePane" class="subbody" hidden><button type="button" id="zone" title="Oyun alanını değiştir" aria-haspopup="dialog">Alan değiştir<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" class="control" id="full" aria-label="Tam ekran" title="Tam ekran"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg><span>Tam ekran</span></button><button type="button" id="install" class="control" aria-label="Uygulamayı yükle" title="Uygulamayı yükle" hidden><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg><span><span class="wide">Uygulamayı </span>yükle</span></button><button type="button" id="forget">Ekipten çık</button></section>
    <section id="stockPane" class="subbody">
-    <p>Biten renge dokun ve kaydet. Sonraki gruplar stoktaki renklere geçer. Stok ve renkler siz değiştirene kadar korunur.</p>
+    
     <div id="stockList"></div><small id="stockAlert" role="alert"></small>
-    <label id="includeBox"><input type="checkbox" id="includeNow"> <b id="nowGroup"></b><br>Yalnızca bu gruba henüz çorap vermediysen seç.</label>
+    <label id="includeBox"><input type="checkbox" id="includeNow"> <b id="nowGroup"></b><br>Çorap verilmediyse seç.</label>
     <div id="preview"></div>
-    <button type="button" id="forget">Bu cihazın ekip bağlantısını kes</button>
+    
    </section>
-   <section id="logPane" class="subbody" hidden><p>Son 7 gün · Çıkış saati ve “Anons yaptım” kaydı. İşaret yoksa anonsun yapılıp yapılmadığını görevliye sor.</p><div id="logRows"></div></section>
+   <section id="logPane" class="subbody" hidden><p>Son 7 gün</p><div id="logRows"></div></section>
    <table id="hoursPane" class="colorTable" hidden>
     <thead><tr><th scope="col">Giriş</th><th scope="col">Çorap rengi</th><th scope="col">Çıkış</th></tr></thead>
     <tbody id="settingsRows"></tbody>
@@ -751,17 +758,10 @@ const Announcements=(()=>{
   ];
   const getZone=id=>zones.find(z=>z.id===id)||zones[0];
   function version(zone,shade,closing){
-    if(closing)return [
-      ['Kapanış','Değerli ZeplinX misafirlerimiz, bugünlük hizmet süremizin sonuna gelmiş bulunuyoruz. Tüm misafirlerimizi çıkış alanına davet ediyor, bizleri tercih ettiğiniz için teşekkür ediyoruz. İyi akşamlar dileriz.']
-    ];
-    const exit=zone.spoken+(zone.id==='toddler'?' çıkışına':' çıkış alanına');
-    const color=Schedule.names[shade].toLocaleLowerCase('tr-TR');
+    const c=Schedule.names[shade],end=zone.spoken+' çıkışına';
     return [
-      ['Standart',Schedule.names[shade]+' çoraplı misafirlerimizin oyun süresi dolmuştur. Lütfen '+zone.spoken+' çıkışına geliniz.'],
-      ['Davet','Değerli misafirlerimiz, '+color+' renkli çorap kullanan misafirlerimizin oyun süresi sona ermiştir. Sizleri '+exit+' davet ediyoruz.'],
-      ['Seans','Sayın misafirlerimiz, '+color+' çorap grubumuzun seansı sona ermiştir. İlgili misafirlerimizin '+exit+' gelmelerini rica ederiz.'],
-      ['Aileler','Değerli misafirlerimiz, '+color+' çoraplı çocuklarımızın oyun süresi sona ermiştir. Çocuklarımızı ve velilerimizi '+exit+' bekliyoruz.'],
-      ['İkinci anons','Değerli misafirlerimiz, '+color+' çoraplı misafirlerimiz için çıkış anonsumuzu tekrarlıyoruz. Lütfen '+exit+' yöneliniz.']
+      ['1. anons',c+' çoraplı misafirlerimizin oyun süresi dolmuştur. Lütfen '+end+' geliniz.'],
+      ['2. anons',c+' çoraplı misafirlerimiz, lütfen '+end+' geliniz.']
     ];
   }
   return {zones,getZone,version};
@@ -1089,7 +1089,7 @@ function showStatus(text=''){
  const set=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
  const wait=!ready()||busy;
  for(const id of ['mark','undo','zone','schoolAdd','settingsKey','openPlan'])if(el(id))
-  el(id).disabled=id==='zone'?busy:['settingsKey','openPlan'].includes(id)?!hasData()||busy:wait;
+  el(id).disabled=['zone','settingsKey'].includes(id)?busy:['settingsKey','openPlan'].includes(id)?!hasData()||busy:wait;
  if(editor){
   el('saveColors').disabled=wait||!isDirty();
   set('saveColors',busy?'Kaydediliyor…':'Kaydet');
@@ -1304,6 +1304,7 @@ el('zoneList').onclick=ev=>{
   const btn=ev.target.closest('[data-zone]');
   if(!btn||busy)return;
   const next=Announcements.getZone(btn.dataset.zone);
+  if(editor&&isDirty()&&!confirm('Kaydedilmemiş değişiklikler silinsin mi?'))return;
   try{localStorage.setItem(areaKey,next.id)}catch{warnStorage()}
   selectZone(next);
 };
@@ -1328,7 +1329,7 @@ function drawText(s){
   const group=zone.id+'/'+s.callDay+'/'+s.call.idx;
   if(group!==textSlot||!variants[textIndex]){textSlot=group;textIndex=0}
   el('variants').hidden=variants.length===1;
-  el('readHeading').textContent=s.finalCall?'Kapanış anonsu':'Uygun anonslar';
+  el('readHeading').textContent=s.finalCall?'Kapanış anonsu':'Çıkış anonsu';
   const label=(s.callTomorrow?'Yarın ':'')+hm(s.call.exit);
   el('cue').innerHTML=swatch(c)+'<span>'+label+' · '+names[c]+'</span>';
   el('readout').className='scriptPanel c'+c+(s.active&&!announced(s.today,s.call)?' onAir':'');
@@ -1342,7 +1343,7 @@ function drawText(s){
   const head=el('readText');
   head.textContent='';
   const color=names[c].toLocaleLowerCase('tr-TR');
-  const start=s.finalCall?-1:line.toLocaleLowerCase('tr-TR').indexOf(color);
+  const start=line.toLocaleLowerCase('tr-TR').indexOf(color);
   if(start<0)head.textContent=line;
   else{
     const phrase=line.slice(start+color.length).match(/^ (?:renkli çorap|çoraplı|çorap)/u);
@@ -1659,7 +1660,7 @@ function schoolBoard({read,write,canWrite,scope}) {
 const schools=schoolBoard({
  read:day=>fetchLocal(day+'/'+zone.id+'/schools')||[],
  write:op=>sendShared({school:op}),canWrite:()=>ready()&&!busy,
- scope:()=>shared()?'Soft Play ekibi görür. Yalnızca okul veya grup adı yaz.':'Yalnızca bu cihazda kaydedilir.'
+ scope:()=>shared()?'Yalnızca grup adı yaz.':'Bu cihazda kayıtlı.'
 });
 
 function syncTime(s){
@@ -1707,7 +1708,7 @@ el('goBack').onclick=()=>{el('plan').close();el('mark')?.focus()};
 const dialog=el('settings');
 let editor=null;
 const editable=(s,r)=>s.sec<(r.exit+5)*60&&!announced(s.today,r);
-el('settingsKey').onclick=openColors;
+el('settingsKey').onclick=()=>hasData()?openColors():el('zone').click();
 el('planEdit').onclick=()=>{
   el('plan').close();openColors();if(dialog.open)panel('hours');
 };
@@ -1737,16 +1738,16 @@ function history(s){
  el('logRows').innerHTML=list.join('')||'Bugün henüz çıkış saati gelmedi.';
 }
 function panel(id){
- for(const name of ['stock','hours','log']){
+ for(const name of ['stock','hours','log','device']){
   el(name+'Pane').hidden=name!==id;
   el(name+'Tab').setAttribute('aria-pressed',name===id);
  }
- dialog.querySelector('.settingsActions').hidden=id==='log';
- el('settingsHint').hidden=id==='log'||!el('settingsHint').textContent;
+ dialog.querySelector('.settingsActions').hidden=(id==='log'||id==='device');
+ el('settingsHint').hidden=(id==='log'||id==='device')||!el('settingsHint').textContent;
  el('settingsView').scrollTop=0;
  if(id==='hours'&&editor)editor.fields[(latest.current||slots.find(r=>editable(latest,r))||slots.at(-1)).idx].closest('tr').scrollIntoView({block:'center'});
 }
-for(const id of ['stock','hours','log'])el(id+'Tab').onclick=()=>panel(id);
+for(const id of ['stock','hours','log','device'])el(id+'Tab').onclick=()=>panel(id);
 function stockUI(s){
  const e=editor;
  el('includeBox').hidden=!s.current;
@@ -1809,8 +1810,7 @@ function openColors(){
   editor={rev:revision,day:s.today,zone,initial,manual:new Set(),colors:initial.slice(),base:initial.slice(),original:out,out,include:null,current:s.current?.idx};
   el('stockAlert').textContent='';
   el('stockList').innerHTML=names.slice(0,5).map((_,i)=>'<button data-stock="'+i+'">'+colorText(i)+'<b></b></button>').join('');
-  el('settingsZone').textContent=zone.label+' · Bugün';
-  el('settingsScope').textContent=s.date+(shared()?' · Soft Play ekibiyle paylaşılır.':' · Yalnızca bu cihazda geçerli.');
+  el('settingsZone').textContent=zone.label;
   const opts=names.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
   el('settingsRows').innerHTML=slots.map(r=>
     '<tr><th scope="row">'+period(r)+'</th><td><div class="colorSelect">'+swatch(initial[r.idx])+
@@ -1866,7 +1866,7 @@ function refreshColors(s){
   if(s.current&&unavailable(colors[s.current.idx],editor.out))hint='Mevcut grubun rengi korundu. '+hint;
   stockUI(s);history(s);
   el('settingsHint').textContent=hint;
-  el('settingsHint').hidden=!hint||!el('logPane').hidden;
+  el('settingsHint').hidden=!hint||!el('logPane').hidden||!el('devicePane').hidden;
 }
 el('settingsRows').onchange=e=>{
   const field=e.target;
@@ -1929,7 +1929,7 @@ el('full').onclick=async()=>{
 document.addEventListener('fullscreenchange',()=>{
   const expanded=!!document.fullscreenElement;
   const label=expanded?'Tam ekrandan çık':'Tam ekran';
-  el('full').title=label;el('full').setAttribute('aria-label',label);el('full').innerHTML=icon(expanded?'exitfull':'full');
+  el('full').title=label;el('full').setAttribute('aria-label',label);el('full').innerHTML=icon(expanded?'exitfull':'full')+'<span>'+label+'</span>';
 });
 dialog.addEventListener('cancel',ev=>{if(busy)ev.preventDefault()});
 window.addEventListener('storage',e=>{
