@@ -679,7 +679,7 @@ body.loading #schools{display:none}
  <div class="subnav"><button id="stockTab">Stok</button><button id="hoursTab">Renkler</button><button id="logTab">Anons geçmişi</button></div>
  <div id="settingsView" tabindex="0" role="region" aria-label="Alan ayarları">
    <section id="stockPane" class="subbody">
-    <p>Biten renge dokun ve kaydet. Sonraki gruplar stoktaki renklere geçer. Stok gece yarısı sıfırlanır.</p>
+    <p>Biten renge dokun ve kaydet. Sonraki gruplar stoktaki renklere geçer. Stok ve renkler siz değiştirene kadar korunur.</p>
     <div id="stockList"></div><small id="stockAlert" role="alert"></small>
     <label id="includeBox"><input type="checkbox" id="includeNow"> <b id="nowGroup"></b><br>Yalnızca bu gruba henüz çorap vermediysen seç.</label>
     <div id="preview"></div>
@@ -945,16 +945,20 @@ function setupInstall(notify){
   const button=get('install'), help=get('installInfo'), again=get('installNow');
   const standalone=window.matchMedia?.('(display-mode: standalone)');
   let prompt=null, installed=false;
+  const key='zx-installed-v1';
+  function remember(v){installed=v;try{if(v)localStorage.setItem(key,'1');else localStorage.removeItem(key)}catch{}}
+  try{installed=localStorage.getItem(key)==='1'}catch{}
   const refresh=()=>{
+    if(standalone?.matches||navigator.standalone)remember(true);
     button.hidden=location.protocol==='file:'||!!standalone?.matches||!!navigator.standalone||installed;
     again.hidden=!prompt;
   };
   refresh();
   standalone?.addEventListener?.('change',refresh);
   if(!['https:','http:'].includes(location.protocol))return;
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;refresh()});
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;remember(false);refresh()});
   window.addEventListener('appinstalled',()=>{
-    installed=true;prompt=null;
+    remember(true);prompt=null;
     if(help.open)help.close();
     refresh();notify('Çorap Takibi yüklendi.');
   });
@@ -964,7 +968,7 @@ function setupInstall(notify){
     if(help.open)help.close();
     try{
       await p.prompt();
-      if((await p.userChoice).outcome==='accepted'){installed=true;refresh()}
+      if((await p.userChoice).outcome==='accepted'){remember(true);refresh()}
     }catch{if(!installed)help.showModal()}
   }
   button.onclick=install;again.onclick=install;
@@ -992,6 +996,26 @@ function readZone(){
   catch{return Announcements.getZone('soft')}
 }
 let zone=readZone();
+function carryPlan(old,rows){
+ const out=old.out||'',next=out?{out}:{},chosen=[];
+ const parts=n=>n===5?[0,4]:[n];
+ const ok=n=>!parts(n).some(v=>out.includes(String(v)));
+ for(const r of rows){
+  const k=r.start+'/color',p=r.start+'/prior';
+  let n=Number(old[k]??r.color);
+  if(old[p]!=null)next[p]=old[p];
+  if(!ok(n)){
+   next[p]??=String(n);
+   const available=[4,0,1,2,3].filter(ok);
+   const last=v=>chosen.reduce((a,c,i)=>parts(c).includes(v)?i:a,-1);
+   n=available.sort((a,b)=>last(a)-last(b))[0];
+  }
+  chosen.push(n);
+  if(n!==r.color)next[k]=String(n);
+ }
+ return next;
+}
+
 // Shared Soft Play state is authoritative on the server. The other areas keep v3.7 storage.
 const endpoint="https://softplay-ekip.beratsimsek705.workers.dev/api/ekip",teamKey='zeplinx-soft-session-38',prefix='softplay-socks-v1/';
 const snapshots=new Map(),fallback=new Map();
@@ -1013,6 +1037,23 @@ function localSet(key,v){
  }catch{fallback.set(key,v);warnStorage()}
 }
 function clearOld(today){
+ for(const z of Announcements.zones.filter(x=>x.id!=='soft')){
+  const base=today+'/'+z.id+'/';
+  if(localRead(base+'planReady'))continue;
+  let prior='';
+  try{for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+   if(!k.startsWith(prefix))continue;
+   const [d,a]=k.slice(prefix.length).split('/');
+   if(a===z.id&&d<=today&&d>prior)prior=d;
+  }}catch{}
+  if(prior&&prior<today){
+   const keys=['out',...slots.flatMap(r=>[r.start+'/color',r.start+'/prior'])];
+   const old=Object.fromEntries(keys.map(k=>[k,localRead(prior+'/'+z.id+'/'+k)]));
+   for(const [k,v] of Object.entries(carryPlan(old,slots)))localSet(base+k,v);
+  }
+  localSet(base+'planReady','1');
+ }
  const cutoff=new Date(Date.parse(today)-6*86400000).toISOString().slice(0,10);
  const old=k=>k.slice(0,10)<(k.endsWith('/schools')?today:cutoff);
  try{
