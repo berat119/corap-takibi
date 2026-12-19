@@ -397,6 +397,10 @@ body.loading .intro{opacity:.65}
 .tools #settingsKey{display:flex;align-items:center;gap:.4rem;padding:.62rem .8rem;font-size:.96rem}
 #settings #stockPane{padding-top:0}
 @media(max-width:550px){.tools #settingsKey{width:auto;min-width:0}.subnav{margin-inline:.65rem}#settings .subnav button{font-size:.8rem}.workTools:has(#schoolAdd){display:flex;justify-content:flex-start}.workTools #schoolAdd{width:auto}}
+.localBtn,.teamBtn{display:block;background:#eaf3ff;color:#1356a9;font-weight:700;font-size:1rem;border-radius:.8rem;padding:.85rem 1rem;margin:.6rem auto;width:100%;border:1px solid #bbd6ff}
+.localNote{display:block;color:#516581;text-align:center;font-size:.88rem}
+.teamBtn{width:fit-content;font-size:.89rem;padding:.55rem .9rem;margin:.4rem 0 .8rem}
+#join{max-height:94dvh;overflow:auto}
 
 /* Staff controls */
 .intro{gap:1.3rem}
@@ -570,7 +574,7 @@ body.loading #schools{display:none}
    </div>
  </div>
  <p id="waiting" role="status">Alan bilgileri alınıyor…</p>
- <div hidden id="linkWarn" role="alert"></div>
+ <button class="localBtn" id="goLocal" hidden>Çevrimdışı devam et · Yalnız bu cihaz</button><button id="backTeam" class="teamBtn" hidden>Ortak ekrana dön</button><div hidden id="linkWarn" role="alert"></div>
  <div class="soundHint" id="soundHint" hidden role="status"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span id="soundNote"></span></div>
  <section id="schools" aria-label="Okul grupları" hidden>
    <div id="schoolList"></div>
@@ -592,6 +596,7 @@ body.loading #schools{display:none}
    <div id="serverInfo" role="status"></div>
    <span id="joinMsg" role="status"></span>
    <button id="joinButton" class="announce">Ekibe bağlan</button>
+   <button type="button" class="localBtn" id="startLocal">Çevrimdışı devam et</button><small class="localNote">Yalnızca bu cihaza kaydedilir.</small>
    <button type="button" id="otherZones">Diğer alanlar</button>
   </form>
  </dialog>
@@ -756,7 +761,8 @@ const Announcements=(()=>{
     {id:'trambolin',label:'Trambolin',spoken:'Trambolin'},
     {id:'toddler',label:'Toddler',spoken:'Çocuk Oyun Alanı'}
   ];
-  const getZone=id=>zones.find(z=>z.id===id)||zones[0];
+  const localSoft={...zones[0],id:'softOffline'};
+  const getZone=id=>id===localSoft.id?localSoft:zones.find(z=>z.id===id)||zones[0];
   function version(zone,shade,closing){
     const c=Schedule.names[shade],end=zone.spoken+' çıkışına';
     return [
@@ -1037,7 +1043,7 @@ function localSet(key,v){
  }catch{fallback.set(key,v);warnStorage()}
 }
 function clearOld(today){
- for(const z of Announcements.zones.filter(x=>x.id!=='soft')){
+ for(const z of [...Announcements.zones,Announcements.getZone('softOffline')].filter(x=>x.id!=='soft')){
   const base=today+'/'+z.id+'/';
   if(localRead(base+'planReady'))continue;
   let prior='';
@@ -1098,13 +1104,15 @@ function showStatus(text=''){
   el('settings').querySelector('.close').disabled=busy;
  }
  el('forget').hidden=!shared();
+ el('goLocal').hidden=!shared()||!notice||busy||!token;
+ el('backTeam').hidden=zone.id!=='softOffline';
  for(const id of ['linkWarn','syncWarn']){set(id,notice);el(id).hidden=!notice}
  const working=hasData();
  document.body.classList.toggle('loading',!working);
  el('waiting').hidden=working;
  set('waiting',working?'':notice||'Soft Play kayıtları alınıyor…');
  el('connect').dataset.state=!shared()?'local':ready()?'ok':notice?'off':'wait';
- set('connect',!shared()?'Bu cihaz':busy?'Kaydediliyor…':ready()?'Ekip bağlı':notice?'Bağlantı yok':'Bağlanıyor…');
+ set('connect',zone.id==='softOffline'?'Çevrimdışı · Bu cihaz':!shared()?'Bu cihaz':busy?'Kaydediliyor…':ready()?'Ekip bağlı':notice?'Bağlantı yok':'Bağlanıyor…');
 }
 function resetSession(msg=''){
  request?.abort();request=null;
@@ -1295,9 +1303,20 @@ const selectZone=next=>{
   changeConnection();
   tick(true);
 };
+function switchSoft(local){
+ if(busy)return;
+ if(!local&&!confirm('Yerel kayıtlar bu cihazda kalır, ekibe aktarılmaz. Ortak ekrana dönülsün mü?'))return;
+ const next=Announcements.getZone(local?'softOffline':'soft');
+ try{localStorage.setItem(areaKey,next.id)}catch{warnStorage()}
+ el('joinButton').disabled=false;
+ selectZone(next);
+ if(local)notify('Yerel kayıt · Stok ve renkleri kontrol et.');
+}
+el('startLocal').onclick=el('goLocal').onclick=()=>switchSoft(true);
+el('backTeam').onclick=()=>switchSoft(false);
 el('zone').onclick=()=>{
-  el('zoneList').innerHTML=Announcements.zones.map(z=>'<button type="button" class="choice" data-zone="'+z.id+'" aria-pressed="'+(z.id===zone.id)+'"><span>'+z.label+
-    '<small>'+(z.id==='soft'?'Ortak kayıt':'Bu cihaz')+'</small>'+'</span>'+(z.id===zone.id?icon('check'):'')+'</button>').join('');
+  el('zoneList').innerHTML=[...Announcements.zones,Announcements.getZone('softOffline')].map(z=>'<button type="button" class="choice" data-zone="'+z.id+'" aria-pressed="'+(z.id===zone.id)+'"><span>'+z.label+
+    '<small>'+(z.id==='soft'?'Ortak kayıt':z.id==='softOffline'?'Çevrimdışı · Bu cihaz':'Bu cihaz')+'</small>'+'</span>'+(z.id===zone.id?icon('check'):'')+'</button>').join('');
   el('zonePicker').showModal();
 };
 el('zoneList').onclick=ev=>{
