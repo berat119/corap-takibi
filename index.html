@@ -8,7 +8,7 @@
 <meta name="description" content="ZeplinX oyun alanları için Türkiye saatine göre çorap renkleri, okul grupları ve çıkış saatleri.">
 <meta name="application-name" content="Çorap Takibi">
 <title>Çorap Takibi · ZeplinX</title>
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="same-origin">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
 <style>@font-face{font-family:DM;src:url(DMSans_400Regular.woff) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(DMSans_700Bold.woff) format('woff');font-weight:700;font-display:swap}
@@ -343,28 +343,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:420px){.subbody{padding-inline:.8rem}.rec{font-size:.79rem;gap:.28rem}.subnav button{font-size:.83rem}}
 
 /* Shared team sessions */
-body.loading :is(.cards,.scriptPanel,.upcoming,#linkWarn){display:none!important}
-#waiting{padding:2rem 1rem;background:#fff;border-radius:1.35rem;text-align:center;color:var(--muted)}
-#linkWarn,#syncWarn,#conflict{font-size:.92rem;line-height:1.35;background:#fff4d9;color:#794406;padding:.65rem 1rem;flex-shrink:0}
-#linkWarn{margin-bottom:1rem;border-radius:12px}
-#forget{margin-top:1.35rem;font-size:.9rem;color:#53647e;text-decoration:underline;text-underline-offset:3px;padding:.45rem 0}
-#join{width:min(92vw,25rem);background:white;overflow:auto}
-#join::backdrop{background:#e8effbd9;backdrop-filter:blur(8px)}
-#joinForm{padding:clamp(1.2rem,5vw,2rem)}
-#joinForm .welcome{display:flex;align-items:center;gap:.75rem;margin-bottom:1.55rem}
-.welcome span,.welcome b{display:block}
-.welcome b{font-size:1.13rem;letter-spacing:-.035em}
-.welcome span{font-size:.86rem;color:var(--muted)}
-#enterTitle{font-size:1.65rem;letter-spacing:-.04em;margin:0}
-#joinForm p{margin:.4rem 0 1.2rem;color:var(--muted);font-size:.95rem;line-height:1.48}
-#joinForm label{font-weight:700;font-size:.95rem}
-.pin{display:flex;border-radius:12px;border:1px solid #bccce2;background:#f8fafd;margin-top:.4rem}
-.pin:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px #1d68e716}
-.pin input{min-width:0;font:inherit;flex:1;border:0;outline:none;background:none;color:inherit;padding:.85rem .95rem;font-size:1rem}
-.pin button{color:var(--brand);padding:.5rem .8rem;font-weight:700;font-size:.86rem}
-#joinButton{width:100%;margin-top:1.2rem;background:var(--brand)}
-#joinMsg:not(:empty){display:block;color:#953b20;margin-top:.7rem;font-size:.9rem}
-:is(#mark,#undo,#joinButton):disabled{opacity:.6;cursor:wait}
 
 .titleGroup{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;min-width:0}
 #connect{display:inline-flex;align-items:center;gap:.38rem;font-size:.875rem;font-weight:700;color:#51617a;line-height:1.25}
@@ -372,15 +350,6 @@ body.loading :is(.cards,.scriptPanel,.upcoming,#linkWarn){display:none!important
 #connect[data-state=ok]{color:#006e54}
 #connect[data-state=off]{color:#a63c16}
 #otherZones{margin-top:.6rem;min-height:2.65rem;width:100%;color:#415672;font-weight:700;font-size:.91rem}
-#joinForm .pin{background:white}
-#joinForm .pin input{min-height:3.08rem;font-variant-numeric:tabular-nums}
-#joinForm .pin input:not(:placeholder-shown){letter-spacing:.12em}
-#joinButton{font-size:1rem;min-height:3rem}
-#joinForm{padding-bottom:1.12rem}
-#joinForm .welcome span{font-size:.935rem}
-#joinForm .welcome b{font-size:1.23rem}
-#joinForm .welcome{margin-bottom:1.3rem}
-body.loading .intro{opacity:.65}
 #linkWarn,#syncWarn{font-weight:700}
 @media(max-width:430px){#connect{font-size:.825rem}.titleGroup{gap:.12rem}}
 #serverInfo{margin-top:.8rem;display:flex;gap:.45rem;align-items:center;color:#566480;font-size:.88rem;line-height:1.4}
@@ -392,7 +361,6 @@ body.loading .intro{opacity:.65}
 #settings .subnav button{flex:1;padding:.7rem .1rem}
 #devicePane:not([hidden]){display:grid;gap:.65rem;padding-block:1rem}
 #devicePane button{display:flex;align-items:center;gap:.65rem;width:100%;height:auto;min-height:46px;padding:.75rem 1rem;justify-content:flex-start;margin:0;font-size:1rem;border-radius:.8rem;background:#f1f6fc;color:#164d91;font-weight:700;text-decoration:none}
-#devicePane #forget{color:#b62929;background:#fff2f2}
 #devicePane #install span{display:inline}
 .tools #settingsKey{display:flex;align-items:center;gap:.4rem;padding:.62rem .8rem;font-size:.96rem}
 #settings #stockPane{padding-top:0}
@@ -400,7 +368,23 @@ body.loading .intro{opacity:.65}
 .localBtn,.teamBtn{display:block;background:#eaf3ff;color:#1356a9;font-weight:700;font-size:1rem;border-radius:.8rem;padding:.85rem 1rem;margin:.6rem auto;width:100%;border:1px solid #bbd6ff}
 .localNote{display:block;color:#516581;text-align:center;font-size:.88rem}
 .teamBtn{width:fit-content;font-size:.89rem;padding:.55rem .9rem;margin:.4rem 0 .8rem}
-#join{max-height:94dvh;overflow:auto}
+
+#connect[data-state=off]{color:#b22c31}#connect[data-state=wait]::before{background:#e9ab12}
+#review button{margin-left:.5rem;color:inherit}
+.titleGroup:has(#connect[data-state=ok]){flex-direction:row;align-items:center;gap:.75rem}
+.titleGroup #connect[data-state=ok]{font-size:0;gap:0}
+#connect[data-state=ok]::before{background:#0ba776;width:9px;height:9px;box-shadow:0 0 0 4px #dbf5eb}
+.intro .workTools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.intro #schoolAdd,.workTools #soundHint{min-height:40px;height:auto;border-radius:12px;padding:.45rem .78rem;font-size:.9rem;margin:0;width:auto}
+.workTools #soundHint{font-size:.81rem;gap:.35rem;line-height:1.3;text-align:left}
+.workTools #soundHint.mini{width:40px;justify-content:center;padding:0}
+#soundHint.mini span{display:none}
+#scheduleFold summary{display:flex;align-items:center;justify-content:space-between;padding:.95rem var(--side);font-weight:700;font-size:1rem;cursor:pointer;color:#29486b;list-style:none}
+#scheduleFold summary::-webkit-details-marker{display:none}
+#scheduleFold summary:after{content:'';width:.48rem;height:.48rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-.22rem .25rem 0 0}
+#scheduleFold[open] summary:after{transform:rotate(225deg);margin-top:.22rem}
+#scheduleFold[open] summary{border-bottom:1px solid var(--border)}
+@media(max-width:740px){.intro .workTools{gap:.4rem}.intro #schoolAdd{font-size:.86rem}.titleGroup:has(#connect[data-state=ok]){gap:.55rem}#scheduleFold summary{padding:.86rem 1rem}}
 
 /* Staff controls */
 .intro{gap:1.3rem}
@@ -528,8 +512,9 @@ body.loading #schools{display:none}
  .schoolFoot{padding-block:.5rem}
 }
 </style>
+<meta name="application-version" content="4.3-local">
 </head>
-<body class="loading">
+<body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -563,19 +548,16 @@ body.loading #schools{display:none}
 </header>
 <main class="frame">
  <div class="intro">
-   <div class="titleGroup"><h1>Çorap takibi</h1><span id="connect" role="status">Bağlanıyor…</span></div>
+   <div class="titleGroup"><h1>Çorap takibi</h1><span id="connect" title="Kayıtlar yalnız bu cihazda tutulur">Bu cihaz</span></div>
    <div class="workTools">
      
-     <button type="button" class="workBtn" id="schoolAdd" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Okul ekle</button>
+     <button type="button" class="workBtn" id="schoolAdd" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Okul ekle</button><button type="button" class="soundHint" id="soundHint" hidden aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span id="soundNote"></span></button>
    </div>
    <div class="today">
      <div id="date"></div>
-     <div class="time" title="Türkiye saati"><span class="pulse" aria-hidden="true"></span><time id="time"></time></div>
+     <div class="time" title="Türkiye saati"><time id="time"></time></div>
    </div>
  </div>
- <p id="waiting" role="status">Alan bilgileri alınıyor…</p>
- <button class="localBtn" id="goLocal" hidden>Çevrimdışı devam et · Yalnız bu cihaz</button><button id="backTeam" class="teamBtn" hidden>Ortak ekrana dön</button><div hidden id="linkWarn" role="alert"></div>
- <div class="soundHint" id="soundHint" hidden role="status"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span id="soundNote"></span></div>
  <section id="schools" aria-label="Okul grupları" hidden>
    <div id="schoolList"></div>
    <details id="schoolHistory" hidden><summary id="schoolTotal"></summary><div id="schoolPast"></div></details>
@@ -586,22 +568,9 @@ body.loading #schools{display:none}
    <section id="call" class="panel" aria-label="Çıkış"></section>
  </div>
  <div id="changes" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
- <dialog id="join" aria-labelledby="enterTitle">
-  <form id="joinForm" autocomplete="off">
-   <div class="welcome"><img alt="" src="logo.svg" width="48" height="48"><div><b>ZeplinX</b><span>Çorap takibi</span></div></div>
-   <h2 id="enterTitle">Soft Play ekip girişi</h2>
-   
-   <label for="code">Ekip kodu</label>
-   <div class="pin"><input id="code" type="password" inputmode="numeric" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ekip kodunu gir"><button type="button" id="reveal">Göster</button></div>
-   <div id="serverInfo" role="status"></div>
-   <span id="joinMsg" role="status"></span>
-   <button id="joinButton" class="announce">Ekibe bağlan</button>
-   <button type="button" class="localBtn" id="startLocal">Çevrimdışı devam et</button><small class="localNote">Yalnızca bu cihaza kaydedilir.</small>
-   <button type="button" id="otherZones">Diğer alanlar</button>
-  </form>
- </dialog>
+ 
  <div id="warning" role="alert" hidden></div>
- <section id="readout" class="scriptPanel" aria-labelledby="readHeading">
+ <section hidden id="readout" class="scriptPanel" aria-labelledby="readHeading">
    <div class="scriptHead">
      <div class="scriptMeta">
        <h2 id="readHeading">Çıkış anonsu</h2>
@@ -614,7 +583,7 @@ body.loading #schools{display:none}
    </div>
    <p id="readText"></p>
  </section>
- <section class="upcoming" aria-labelledby="nextTitle">
+ <details id="scheduleFold" class="upcoming"><summary>Günlük çizelge</summary>
    <div class="tablebar">
      <h2 id="nextTitle">Yaklaşan saatler</h2>
      <button type="button" class="link" id="openPlan" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Tüm çizelge</button>
@@ -623,7 +592,7 @@ body.loading #schools{display:none}
      <thead><tr><th scope="col">Saat</th><th scope="col">Girişte verilecek</th><th scope="col">Çıkış anonsu</th></tr></thead>
      <tbody id="nextRows"></tbody>
    </table>
- </section>
+ </details>
  <noscript>Otomatik saat takibi için tarayıcıda JavaScript açık olmalı.</noscript>
 </main>
 <div id="bubble" role="status" aria-live="polite" hidden></div>
@@ -686,10 +655,10 @@ body.loading #schools{display:none}
    <button type="button" class="square close" aria-label="Ayarları kapat" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
  </div>
  
- <p id="syncWarn" role="alert" hidden></p>
- <p id="conflict" role="status" hidden>Alan güncellendi. Kaydetmeden önce renkleri tekrar kontrol et.</p>
+ 
+ 
  <div class="subnav"><button id="stockTab">Stok</button><button id="hoursTab">Renkler</button><button id="logTab">Geçmiş</button><button id="deviceTab">Cihaz</button></div>
- <div id="settingsView" tabindex="0" role="region" aria-label="Alan ayarları"><section id="devicePane" class="subbody" hidden><button type="button" id="zone" title="Oyun alanını değiştir" aria-haspopup="dialog">Alan değiştir<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" class="control" id="full" aria-label="Tam ekran" title="Tam ekran"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg><span>Tam ekran</span></button><button type="button" id="install" class="control" aria-label="Uygulamayı yükle" title="Uygulamayı yükle" hidden><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg><span><span class="wide">Uygulamayı </span>yükle</span></button><button type="button" id="forget">Ekipten çık</button></section>
+ <div id="settingsView" tabindex="0" role="region" aria-label="Alan ayarları"><section id="devicePane" class="subbody" hidden><button type="button" id="zone" title="Oyun alanını değiştir" aria-haspopup="dialog">Alan değiştir<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" class="control" id="full" aria-label="Tam ekran" title="Tam ekran"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg><span>Tam ekran</span></button><button type="button" id="install" class="control" aria-label="Uygulamayı yükle" title="Uygulamayı yükle" hidden><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg><span><span class="wide">Uygulamayı </span>yükle</span></button></section>
    <section id="stockPane" class="subbody">
     
     <div id="stockList"></div><small id="stockAlert" role="alert"></small>
@@ -757,12 +726,11 @@ const Schedule = (() => {
 
 const Announcements=(()=>{
   const zones=[
-    {id:'soft',label:'Soft Play',spoken:'Soft Play'},
+    {id:'softOffline',label:'Soft Play',spoken:'Soft Play'},
     {id:'trambolin',label:'Trambolin',spoken:'Trambolin'},
     {id:'toddler',label:'Toddler',spoken:'Çocuk Oyun Alanı'}
   ];
-  const localSoft={...zones[0],id:'softOffline'};
-  const getZone=id=>id===localSoft.id?localSoft:zones.find(z=>z.id===id)||zones[0];
+  const getZone=id=>zones.find(z=>z.id===id)||zones[0];
   function version(zone,shade,closing){
     const c=Schedule.names[shade],end=zone.spoken+' çıkışına';
     return [
@@ -1022,12 +990,8 @@ function carryPlan(old,rows){
  return next;
 }
 
-// Shared Soft Play state is authoritative on the server. The other areas keep v3.7 storage.
-const endpoint="https://softplay-ekip.beratsimsek705.workers.dev/api/ekip",teamKey='zeplinx-soft-session-38',prefix='softplay-socks-v1/';
-const snapshots=new Map(),fallback=new Map();
-const shared=()=>zone.id==='soft';
-let offset=0;
-const appNow=()=>Date.now()+(shared()?offset:0);
+const prefix='softplay-socks-v1/',fallback=new Map();
+const appNow=()=>Date.now();
 const appDate=()=>new Date(appNow());
 const group=()=>at(appDate()).today+'/'+zone.id;
 const rowKey=(day,r)=>day+'/'+zone.id+'/'+r.start;
@@ -1043,7 +1007,7 @@ function localSet(key,v){
  }catch{fallback.set(key,v);warnStorage()}
 }
 function clearOld(today){
- for(const z of [...Announcements.zones,Announcements.getZone('softOffline')].filter(x=>x.id!=='soft')){
+ for(const z of Announcements.zones){
   const base=today+'/'+z.id+'/';
   if(localRead(base+'planReady'))continue;
   let prior='';
@@ -1070,187 +1034,11 @@ function clearOld(today){
  }catch{warnStorage()}
  for(const k of fallback.keys())if(old(k))fallback.delete(k);
 }
+
 function fetchLocal(key){
- const [date,area,...rest]=key.split('/');
- if(area!=='soft'){
-  const value=localRead(key);
-  if(rest[0]!=='schools')return value;
-  try{const items=JSON.parse(value||'[]');return Array.isArray(items)?items:[]}catch{return []}
- }
- // Never mix pre-upgrade local marks or schools into the shared day.
- return snapshots.get(date+'/'+area)?.[rest.join('/')]??null;
-}
-function readToken(){try{return localStorage.getItem(teamKey)||''}catch{return ''}}
-let token=readToken(),synced='',revision=-1,online=false,busy=false,request=null,notice='',writeFailed=false;
-let lastPoll=0,failures=0,lastContact=0;
-function writeToken(value){
- token=value;
- try{if(value)localStorage.setItem(teamKey,value);else localStorage.removeItem(teamKey)}catch{warnStorage()}
-}
-const hasData=()=>!shared()||!!token&&synced===group();
-const ready=()=>!shared()||hasData()&&online;
-const isDirty=()=>!!editor&&(editor.out!==editor.original||editor.colors.some((x,i)=>editor.initial[i]!==x));
-function showStatus(text=''){
- notice=shared()?text:'';
- const set=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
- const wait=!ready()||busy;
- for(const id of ['mark','undo','zone','schoolAdd','settingsKey','openPlan'])if(el(id))
-  el(id).disabled=['zone','settingsKey'].includes(id)?busy:['settingsKey','openPlan'].includes(id)?!hasData()||busy:wait;
- if(editor){
-  el('saveColors').disabled=wait||!isDirty();
-  set('saveColors',busy?'Kaydediliyor…':'Kaydet');
-  el('settingsView').inert=busy;
-  el('useDefaults').disabled=wait||!el('useDefaults').dataset.active;
-  el('settings').querySelector('.close').disabled=busy;
- }
- el('forget').hidden=!shared();
- el('goLocal').hidden=!shared()||!notice||busy||!token;
- el('backTeam').hidden=zone.id!=='softOffline';
- for(const id of ['linkWarn','syncWarn']){set(id,notice);el(id).hidden=!notice}
- const working=hasData();
- document.body.classList.toggle('loading',!working);
- el('waiting').hidden=working;
- set('waiting',working?'':notice||'Soft Play kayıtları alınıyor…');
- el('connect').dataset.state=!shared()?'local':ready()?'ok':notice?'off':'wait';
- set('connect',zone.id==='softOffline'?'Çevrimdışı · Bu cihaz':!shared()?'Bu cihaz':busy?'Kaydediliyor…':ready()?'Ekip bağlı':notice?'Bağlantı yok':'Bağlanıyor…');
-}
-function resetSession(msg=''){
- request?.abort();request=null;
- synced='';revision=-1;online=false;busy=false;writeFailed=false;
- snapshots.clear();closeColors();schools.dismiss();
- for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='join')d.close();
- el('code').value='';el('code').type='password';el('reveal').textContent='Göster';
- el('joinMsg').textContent=msg;el('joinButton').disabled=false;
- if(shared()&&!token){
-  if(!el('join').open)el('join').showModal();
-  el('code').focus({preventScroll:true});checkService();
- }else if(el('join').open)el('join').close();
- tick(true);showStatus();
-}
-el('join').oncancel=e=>e.preventDefault();
-el('reveal').onclick=()=>{
- const show=el('code').type==='password';
- el('code').type=show?'text':'password';el('reveal').textContent=show?'Gizle':'Göster';
-};
-el('joinForm').onsubmit=e=>{
- e.preventDefault();
- if(request)return;
- const code=el('code').value.replace(/[\s-]/g,'');
- if(!code){el('joinMsg').textContent='Ekip kodunu gir.';return}
- el('joinButton').disabled=true;el('joinMsg').textContent='Kontrol ediliyor…';
- pull(undefined,code);
-};
-el('otherZones').onclick=()=>{if(!request)el('zone').click()};
-el('forget').onclick=()=>{
- if(shared()&&!busy&&confirm('Bu cihazda yeniden ekip kodu gerekecek. Çıkış yapılsın mı?')){
-  writeToken('');resetSession();
- }
-};
-function applyState(id,row,ownWrite){
- const before=snapshots.get(id)||{};
- const replaceEditor=editor&&isDirty()&&[...new Set([...Object.keys(before),...Object.keys(row.data)])].some(k=>
-  (k==='out'||/\/(color|prior)$/.test(k))&&before[k]!==row.data[k]);
- for(const old of row.history||[])snapshots.set(old.day+'/'+zone.id,{...old.data,seen:'1'});
- snapshots.set(id,row.data);synced=id;revision=row.rev;
- if(editor&&ownWrite)closeColors();
- else if(editor){
-  if(!isDirty()||replaceEditor){
-   const initial=slots.map(r=>shade(latest.today,r)),out=stockOf(latest.today);
-   Object.assign(editor,{initial,base:initial.slice(),colors:initial.slice(),out,original:out,manual:new Set(),reset:false,include:null});
-   el('stockAlert').textContent='';
-   if(replaceEditor)el('conflict').hidden=false;
-  }
-  editor.rev=row.rev;
- }
- tick(true);
-}
-function retry(s){
- if(!shared())return;
- online=false;failures++;
- const text=s||'Bağlantı kesildi. Yeniden bağlanılıyor…';
- if(el('join').open)el('joinMsg').textContent=text;
- showStatus(text+(synced===group()?' Son bilgiler gösteriliyor.':''));
-}
-// Only rebase an operation when the same fields (and their dependencies) did not change.
-function independent(p,base,next){
- if(!base||!next)return false;
- if(p.school){
-  const lookup=x=>(x.schools||[]).find(g=>g.id===p.school.id);
-  return JSON.stringify(lookup(base))===JSON.stringify(lookup(next));
- }
- if('out' in p){
-  return [...new Set([...Object.keys(base),...Object.keys(next)])].every(k=>
-    !(k==='out'||/\/(color|prior)$/.test(k))||base[k]===next[k]);
- }
- const name=Object.keys(p)[0].split('/')[0]+'/';
- return ['color','done','at'].every(f=>base[name+f]===next[name+f]);
-}
-async function pull(update,code){
- if(!shared())return;
- if(!token&&!code){if(!el('join').open)resetSession();return}
- if(busy||(!update&&request))return;
- if(update)request?.abort();
- const id=group(),job=request=new AbortController();
- const payload={zone:'soft',day:id.slice(0,10),history:synced!==id,rev:revision,update,...(code?{code}:{token})};
- if(update){busy=true;payload.slot=at(appDate()).current?.idx??null;showStatus()}
- if(id!==synced)showStatus();
- const active=()=>request===job&&id===group();
- const timeout=setTimeout(()=>job.abort(),9500);
- lastPoll=Date.now();
- try{
-  for(let attempt=0;attempt<4;attempt++){
-   const start=Date.now();
-   const resp=await fetch(endpoint,{method:'POST',body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:job.signal});
-   if(!active())return false;
-   if(resp.status===429){retry('Çok fazla deneme yapıldı. 10 dakika sonra tekrar dene.');return false}
-   if(!resp.ok&&![403,409,422].includes(resp.status))throw Error();
-   const row=await resp.json();
-   if(!active()||job.signal.aborted)return false;
-   if(resp.status===403){
-    if(row?.error!=='auth')throw Error();
-    writeToken('');resetSession(code?'Kod hatalı. Tekrar dene.':'Lütfen ekip kodunu yeniden gir.');return false;
-   }
-   if(resp.status===422){
-    if(row.error==='clock'){retry('Cihazın tarihini ve saatini kontrol et.');return false}
-    if(update?.school)notify('Okul bilgilerini kontrol et.');
-    else if(editor)el('conflict').hidden=false;
-    else notify('Anons süresi değişti. Kayıt yapılmadı.');
-    tick(true);return false;
-   }
-   if(!Number.isSafeInteger(row.rev)||row.rev<0||(!row.data&&(synced!==id||row.rev!==revision))||(code&&!row.token))throw Error();
-   if(resp.status===409&&attempt<3&&row.rev>payload.rev&&update&&independent(update,snapshots.get(id),row.data)){
-    payload.rev=row.rev;continue;
-   }
-   if(row.token)writeToken(row.token);
-   if(el('join').open){el('join').close();el('code').value=''}
-   let drift=false;
-   if(Number.isSafeInteger(row.now)&&Date.now()-start<2800){
-    const ms=row.now-Math.round((Date.now()+start)/2);
-    if(Math.abs(ms-offset)>1200&&at(new Date(Date.now()+ms)).today===payload.day){offset=ms;drift=true}
-   }
-   online=true;lastContact=Date.now();failures=0;
-   if(row.data&&(synced!==id||row.rev!==revision||update))applyState(id,row,update&&resp.ok);
-   else if(drift)tick(true);
-   if(update){
-    if(resp.status===409){
-     if(editor)el('conflict').hidden=false;
-     else notify('Başka bir cihaz kaydetti. Son durumu kontrol et.');
-    }else notify('Ekiple paylaşıldı.');
-   }else if(writeFailed)notify('Bağlantı geri geldi. Son kaydı kontrol et.');
-   writeFailed=false;showStatus();return resp.ok;
-  }
- }catch{
-  if(!active())return false;
-  writeFailed=!!update||writeFailed;
-  retry(code?'Bağlantı kurulamadı. Tekrar dene.':writeFailed?'Kayıt doğrulanamadı. Yeniden bağlanılıyor…':undefined);
-  return false;
- }finally{
-  clearTimeout(timeout);
-  if(request===job){
-   request=null;busy=false;el('joinButton').disabled=false;showStatus(notice);
-   if(id!==group())pull();
-  }
- }
+ const value=localRead(key);
+ if(!key.endsWith('/schools'))return value;
+ try{const items=JSON.parse(value||'[]');return Array.isArray(items)?items:[]}catch{return []}
 }
 function commitLocal(update){
  const s=at(appDate()),base=group()+'/';
@@ -1266,62 +1054,24 @@ function commitLocal(update){
   }
   if(editor)closeColors();
  }
- tick(true);notify('Bu cihazda kaydedildi.');return true;
+ tick(true);if(el('warning').hidden)notify('Kaydedildi.');return true;
 }
-function sendShared(update){
- if(!shared())return commitLocal(update);
- if(!ready()||busy){if(!busy)pull();return false}
- return pull(update);
-}
-function changeConnection(){
- request?.abort();request=null;synced='';revision=-1;online=false;busy=false;writeFailed=false;failures=0;
- snapshots.clear();
- if(!shared()&&el('join').open){el('join').close();el('code').value=''}
- showStatus();if(shared())pull();
-}
-async function checkService(){
- if(!shared()||token||!el('join').open||request)return;
- const check=new AbortController(),timer=setTimeout(()=>check.abort(),7300);
- const info=el('serverInfo');
- info.textContent='Sunucu kontrol ediliyor…';
- try{
-  const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:check.signal,
-   body:JSON.stringify({zone:'soft',day:at(appDate()).today,probe:true})});
-  const data=await res.json();
-  if(!res.ok||!data.ready||data.version!=='3.8')throw Error();
-  info.textContent='Ekip sunucusu hazır';info.dataset.online='yes';
- }catch{info.textContent='Sunucuya ulaşılamadı. İnternet bağlantısını kontrol et.';info.dataset.online='no'}
- finally{clearTimeout(timer)}
-}
+const isDirty=()=>!!editor&&(editor.out!==editor.original||editor.colors.some((x,i)=>editor.initial[i]!==x));
 
 let textIndex=0, textSlot='';
 const selectZone=next=>{
-  if(busy)return;
   zone=next; textIndex=0; textSlot='';
   closeColors();schools.dismiss();
   if(el('zonePicker').open)el('zonePicker').close();
-  changeConnection();
   tick(true);
 };
-function switchSoft(local){
- if(busy)return;
- if(!local&&!confirm('Yerel kayıtlar bu cihazda kalır, ekibe aktarılmaz. Ortak ekrana dönülsün mü?'))return;
- const next=Announcements.getZone(local?'softOffline':'soft');
- try{localStorage.setItem(areaKey,next.id)}catch{warnStorage()}
- el('joinButton').disabled=false;
- selectZone(next);
- if(local)notify('Yerel kayıt · Stok ve renkleri kontrol et.');
-}
-el('startLocal').onclick=el('goLocal').onclick=()=>switchSoft(true);
-el('backTeam').onclick=()=>switchSoft(false);
 el('zone').onclick=()=>{
-  el('zoneList').innerHTML=[...Announcements.zones,Announcements.getZone('softOffline')].map(z=>'<button type="button" class="choice" data-zone="'+z.id+'" aria-pressed="'+(z.id===zone.id)+'"><span>'+z.label+
-    '<small>'+(z.id==='soft'?'Ortak kayıt':z.id==='softOffline'?'Çevrimdışı · Bu cihaz':'Bu cihaz')+'</small>'+'</span>'+(z.id===zone.id?icon('check'):'')+'</button>').join('');
+  el('zoneList').innerHTML=Announcements.zones.map(z=>'<button type="button" class="choice" data-zone="'+z.id+'" aria-pressed="'+(z.id===zone.id)+'"><span>'+z.label+'</span>'+(z.id===zone.id?icon('check'):'')+'</button>').join('');
   el('zonePicker').showModal();
 };
 el('zoneList').onclick=ev=>{
   const btn=ev.target.closest('[data-zone]');
-  if(!btn||busy)return;
+  if(!btn)return;
   const next=Announcements.getZone(btn.dataset.zone);
   if(editor&&isDirty()&&!confirm('Kaydedilmemiş değişiklikler silinsin mi?'))return;
   try{localStorage.setItem(areaKey,next.id)}catch{warnStorage()}
@@ -1343,6 +1093,7 @@ function showCard(card,c,heading,kind,time,foot,variants){
     '<div class="range">'+icon('clock')+time+'</div></div>'+picture(c)+'</div><div class="panelFoot">'+foot+'</div>';
 }
 function drawText(s){
+  el('readout').hidden=!s.active||announced(s.today,s.call);
   const c=shade(s.callDay,s.call);
   const variants=Announcements.version(zone,c,s.finalCall);
   const group=zone.id+'/'+s.callDay+'/'+s.call.idx;
@@ -1419,7 +1170,7 @@ function drawCards(s){
     toggle.onclick=()=>{
       const n=at(appDate());
       if(zone===panelZone&&n.today===s.today&&n.active?.idx===s.call.idx&&shade(n.today,n.active)===exitColor){
-        sendShared({[s.call.start+'/done']:done?null:'1'});
+        commitLocal({[s.call.start+'/done']:done?null:'1'});
       }
       tick(true);
       el(done?'mark':'undo')?.focus({preventScroll:true});
@@ -1576,7 +1327,7 @@ function schoolBoard({read,write,canWrite,scope}) {
     dismiss();tick(true);
     if(typeof ok==='string')notify(ok);
    }else noticeFor('Kayıt doğrulanamadı. Son durumu kontrol et.');
-  }catch{noticeFor('Grup kaydedilemedi. Bağlantıyı ve saatleri kontrol et.')}
+  }catch{noticeFor('Grup kaydedilemedi. Saatleri kontrol et.')}
   finally{setBusy(false)}
  }
  form.onsubmit=e=>{
@@ -1678,8 +1429,8 @@ function schoolBoard({read,write,canWrite,scope}) {
 
 const schools=schoolBoard({
  read:day=>fetchLocal(day+'/'+zone.id+'/schools')||[],
- write:op=>sendShared({school:op}),canWrite:()=>ready()&&!busy,
- scope:()=>shared()?'Yalnızca grup adı yaz.':'Bu cihazda kayıtlı.'
+ write:op=>commitLocal({school:op}),canWrite:()=>true,
+ scope:()=>'Bu cihazda kayıtlı.'
 });
 
 function syncTime(s){
@@ -1694,12 +1445,12 @@ function tick(force=false){
   if(s.today!==lastDay){
     const changed=!!lastDay;lastDay=s.today;
     clearOld(s.today);
-    if(changed){closeColors();schools.dismiss();changeConnection()}
+    if(changed){closeColors();schools.dismiss();}
     closeColors();
     el('date').textContent=s.date;
   }
 
-  if(!shared()&&s.sec>=690*60&&!fetchLocal(group()+'/seen'))localSet(group()+'/seen','1');
+  if(s.sec>=690*60&&!fetchLocal(group()+'/seen'))localSet(group()+'/seen','1');
   latest=s;
   const key=[s.today,s.current?.idx,s.active?.idx,s.call.idx,s.callTomorrow,s.giveTomorrow,s.allDone].join('/');
   if(force||key!==lastView){
@@ -1707,7 +1458,6 @@ function tick(force=false){
     drawCards(s);drawText(s);drawNext(s);
     if(el('plan').open)drawPlan(s);
     if(dialog.open)refreshColors(s);
-    showStatus(notice);
   }
   syncTime(s);
   const dueSchools=schools.sync(s,force);
@@ -1727,7 +1477,7 @@ el('goBack').onclick=()=>{el('plan').close();el('mark')?.focus()};
 const dialog=el('settings');
 let editor=null;
 const editable=(s,r)=>s.sec<(r.exit+5)*60&&!announced(s.today,r);
-el('settingsKey').onclick=()=>hasData()?openColors():el('zone').click();
+el('settingsKey').onclick=openColors;
 el('planEdit').onclick=()=>{
   el('plan').close();openColors();if(dialog.open)panel('hours');
 };
@@ -1824,9 +1574,7 @@ function openColors(){
   const s=latest;
   const initial=slots.map(r=>shade(s.today,r));
   const out=stockOf(s.today);
-  if(!hasData()||busy){notify('Alan bilgileri alınıyor. Tekrar dene.');return}
-  el('conflict').hidden=true;
-  editor={rev:revision,day:s.today,zone,initial,manual:new Set(),colors:initial.slice(),base:initial.slice(),original:out,out,include:null,current:s.current?.idx};
+  editor={day:s.today,zone,initial,manual:new Set(),colors:initial.slice(),base:initial.slice(),original:out,out,include:null,current:s.current?.idx};
   el('stockAlert').textContent='';
   el('stockList').innerHTML=names.slice(0,5).map((_,i)=>'<button data-stock="'+i+'">'+colorText(i)+'<b></b></button>').join('');
   el('settingsZone').textContent=zone.label;
@@ -1864,7 +1612,7 @@ function refreshColors(s){
     row.classList.toggle('past',locked);
     row.classList.toggle('current',s.current===r);
   }
-  el('saveColors').disabled=!dirty||busy||!ready();
+  el('saveColors').disabled=!dirty;
   el('useDefaults').dataset.active=custom?'yes':'';
   el('useDefaults').disabled=!custom;
   // A group is still inside until its exit time. Mixed socks share two colors.
@@ -1895,14 +1643,13 @@ el('settingsRows').onchange=e=>{
   refreshColors(s);
 };
 el('useDefaults').onclick=()=>{
-  if(!editor||busy)return;
+  if(!editor)return;
   const s=at(appDate());
   editor.out='';editor.include=null;editor.reset=true;editor.manual.clear();
   for(const r of slots)if(r.start*60>s.sec&&editable(s,r))editor.base[r.idx]=editor.colors[r.idx]=r.color;
   refreshColors(s);
 };
 el('saveColors').onclick=()=>{
-  if(busy||!ready())return;
   const s=at(appDate());
   if(!editor||editor.day!==s.today||editor.zone!==zone){
     closeColors();tick(true);return;
@@ -1927,14 +1674,13 @@ el('saveColors').onclick=()=>{
     const c=colors[r.idx];
     put(rowKey(s.today,r)+'/color',c===r.color?null:String(c));
   }
-  sendShared(patch);
+  commitLocal(patch);
 };
 dialog.addEventListener('close',()=>{if(!dialog.open)editor=null});
 for(const dialog of document.querySelectorAll('dialog')){
-  if(dialog.id==='join')continue;
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('click',ev=>{
-    if(ev.target===dialog&&!(dialog.id==='schoolDialog'&&el('schoolSave').disabled)&&!(busy&&dialog.id==='settings')){
+    if(ev.target===dialog&&!(dialog.id==='schoolDialog'&&el('schoolSave').disabled)){
       const rect=dialog.getBoundingClientRect();
       if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom)dialog.close();
     }
@@ -1950,17 +1696,9 @@ document.addEventListener('fullscreenchange',()=>{
   const label=expanded?'Tam ekrandan çık':'Tam ekran';
   el('full').title=label;el('full').setAttribute('aria-label',label);el('full').innerHTML=icon(expanded?'exitfull':'full')+'<span>'+label+'</span>';
 });
-dialog.addEventListener('cancel',ev=>{if(busy)ev.preventDefault()});
 window.addEventListener('storage',e=>{
- if(!e.key||e.key===teamKey){
-  const next=readToken();
-  if(next!==token){
-   token=next;
-   if(shared()){resetSession();if(token)pull()}
-  }
- }
  if(!e.key||e.key===areaKey)selectZone(readZone());
- else if(!shared()&&e.key.startsWith(prefix)){
+ else if(e.key.startsWith(prefix)){
   if(editor&&(stockOf(editor.day)!==editor.original||slots.some(r=>shade(editor.day,r)!==editor.initial[r.idx]))){
    closeColors();notify('Renkler başka bir pencerede değişti. Yeniden kontrol et.');
   }
@@ -1970,29 +1708,26 @@ window.addEventListener('storage',e=>{
 function resume(){
  const next=readZone();
  if(next!==zone&&el('warning').hidden)selectZone(next);
- else{tick(true);if(shared()&&token)pull()}
+ else tick(true);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
 for(const event of ['pageshow','focus','online'])window.addEventListener(event,resume);
-window.addEventListener('offline',()=>{if(shared()&&token)retry()});
 setupInstall(notify);
-bell=setupBell({schedule:Schedule,nowMs:appNow,isDone:(day,r)=>!hasData()||announced(day,r),extras:day=>hasData()?schools.alarms(day):[],
+let hintTimer,lastHint='';
+el('soundHint').onclick=()=>{if(lastHint)notify(lastHint)};
+bell=setupBell({schedule:Schedule,nowMs:appNow,isDone:(day,r)=>announced(day,r),extras:day=>schools.alarms(day),
  hint:msg=>{
-  el('soundNote').textContent=msg;
-  el('soundHint').hidden=!msg;
+  if(lastHint===msg)return;
+  lastHint=msg;clearTimeout(hintTimer);
+  const chip=el('soundHint');
+  chip.hidden=!msg;chip.title=msg;chip.setAttribute('aria-label',msg||'Zil');
+  el('soundNote').textContent=msg.startsWith('Zil için')?'Zil için dokun':msg;
+  chip.classList.remove('mini');
+  if(msg.startsWith('Zil için'))hintTimer=setTimeout(()=>chip.classList.add('mini'),6500);
  }
 });
 function update(){try{tick()}finally{setTimeout(update,1025-appNow()%1000)}}
-update();pull();
-setInterval(()=>{
- if(!token||!shared()||busy)return;
- const s=at(appDate()),now=Date.now();
- // Three seconds for a visible workstation. Recheck immediately on return to foreground.
- const interval=!online?Math.min(30000,3000*2**Math.min(4,Math.max(0,failures-1))):document.hidden?12000:
-   s.sec<9*3600||s.sec>=22*3600?30000:3000;
- if(online&&now-lastContact>interval+11500)retry();
- if(now<lastPoll||now-lastPoll>=interval-80)pull();
-},1000);
+update();
 })();
 
 </script>

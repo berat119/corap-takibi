@@ -1,4 +1,4 @@
-const version='zeplinx-softplay-4e43f13bd6b239';
+const version='zeplinx-softplay-d059189ef7b5bb';
 const list=["index.html","app.webmanifest","logo.svg","icon-192.png","icon-512.png","maskable.png","DMSans_400Regular.woff","DMSans_700Bold.woff","c0.svg","c1.svg","c2.svg","c3.svg","c4.svg","c5.svg"];
 const root=new URL('./',self.location.href);
 const files=new Set(list.map(asset=>new URL(asset,root).href));
@@ -30,7 +30,11 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{
     const store=await caches.open(name);
     if(e.request.mode==='navigate'){
-      try{return await fetch(e.request)}catch{}
+      try{
+        const latest=await fetch(e.request,{cache:'no-cache'});
+        if(latest.status<500)return latest;
+        return (await store.match(url))||latest;
+      }catch{}
     }
     return (await store.match(url))||fetch(e.request);
   })());
