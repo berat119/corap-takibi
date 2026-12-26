@@ -224,7 +224,7 @@ body:has(dialog[open]){overflow:hidden}
 #readText{margin:.85rem 0 0;color:#1b304d;letter-spacing:-.017em;font-size:clamp(1.16rem,1.58vw,1.34rem);line-height:1.47;text-wrap:pretty}
 #readText strong{color:var(--accent);font-weight:700}
 .scriptPanel.onAir{border-color:var(--line)}
-.onAir #readText{font-weight:700}
+.scriptPanel #readText{font-weight:700}
 .panel.closed{--accent:#374d79;--light:#f0f4ff;--tint:#e1e9fa;--line:#c9d7f2}
 .closed .shade{font-size:clamp(2.05rem,3.52vw,3.16rem)}
 .entriesEnded .shade{display:block;line-height:1.1;text-wrap:balance;font-size:clamp(1.75rem,3.4vw,2.95rem);margin-bottom:0}
@@ -386,6 +386,84 @@ body:has(dialog[open]){overflow:hidden}
 #scheduleFold[open] summary{border-bottom:1px solid var(--border)}
 @media(max-width:740px){.intro .workTools{gap:.4rem}.intro #schoolAdd{font-size:.86rem}.titleGroup:has(#connect[data-state=ok]){gap:.55rem}#scheduleFold summary{padding:.86rem 1rem}}
 
+/* The inline list is informational and uses the same sock art as the cards. */
+#inside{display:flex;align-items:center;gap:1.6rem;padding:1rem var(--side);margin-top:1.25rem;
+ background:var(--paper);border:1px solid var(--border);border-radius:1.35rem;box-shadow:0 4px 16px #233a5b08}
+.insideHead{flex:none}
+.insideHead h2{font-size:1.18rem;line-height:1.22;letter-spacing:-.032em}
+#insideNote,.insideExit,#insideEmpty{color:var(--muted);font-size:.925rem}
+#insideNote,.insideExit{display:block;margin-top:.2rem}
+#insideList{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1;max-width:100%}
+.insideGroup{display:flex;align-items:center;gap:.7rem;padding-inline:clamp(.75rem,2vw,1.75rem) .25rem;border-left:1px solid var(--border)}
+.insideGroup img{display:block;object-fit:contain;width:clamp(3rem,5vw,3.9rem);height:auto}
+.insideGroup b{display:block;color:var(--accent);font-size:1.18rem;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.insideGroup .swatch{display:none}
+.insideExit{font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}
+.insideExit time{color:var(--ink);font-weight:700}
+#insideEmpty{margin-left:auto}
+@media(max-width:940px){
+ #inside{gap:1rem}.insideHead h2,.insideGroup b{font-size:1.06rem}
+ .insideGroup{padding-left:.75rem;gap:.4rem}.insideGroup img{width:2.5rem}
+ .insideExit,#insideNote{font-size:.85rem}
+}
+@media(max-width:740px){
+ #inside{display:block;padding:.86rem 1rem;margin-top:1rem;border-radius:1.16rem}
+ .insideHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem}
+ .insideHead h2{font-size:1.04rem}#insideNote{font-size:.8rem;margin:0}
+ #insideList{margin-top:.78rem}
+ .insideGroup{align-items:flex-start;justify-content:center;padding-inline:.25rem;text-align:center}
+ .insideGroup:first-child{border-left:none}
+ .insideGroup img{display:none}.insideGroup .swatch{display:inline-block;width:.65rem;height:.65rem;margin-right:.3rem}
+ .insideGroup b{font-size:.98rem;letter-spacing:-.025em}
+ .insideExit{font-size:.81rem}
+ #insideEmpty{margin-top:.5rem}
+}
+@media(max-width:360px){
+ #inside{padding-inline:.72rem}.insideGroup{padding-inline:.12rem}
+ .insideExit{font-size:.77rem}.insideGroup b{font-size:.91rem}
+ .insideGroup .swatch{width:.52rem;height:.52rem;margin-right:.22rem}
+}
+
+/* Keep the script and current groups within reach on short screens. */
+@media(min-width:741px) and (max-height:820px){
+ .bar{height:4.2rem}
+ main .intro{padding:1.2rem 0}
+ .panel .body{min-height:clamp(10rem,23vh,12rem);padding-block:1rem}
+ .panelFoot{min-height:3.85rem}
+ #inside,.scriptPanel,.upcoming{margin-top:1rem}
+ #inside{padding-block:.85rem}
+ .scriptPanel{padding-block:.95rem 1.05rem}
+}
+@media(max-width:740px){
+ .bar{height:3.8rem}
+ main .intro{padding:.8rem 0;gap:.55rem .25rem}
+ .cards{gap:.72rem}
+ .panel .body{min-height:7rem;padding-block:.7rem}
+ .panel .shade{margin:.32rem 0 .28rem}
+ .panel .art{max-height:92%;max-width:8.8rem}
+ .panelFoot{min-height:2.86rem}
+ .now .panelFoot,.done .panelFoot{min-height:3.32rem}
+ #inside,.scriptPanel,.upcoming{margin-top:.75rem}
+ #inside{padding-block:.7rem}
+ #insideList{margin-top:.6rem}
+ .scriptPanel{padding-block:.7rem .82rem}
+ .scriptHead{display:flex;flex-wrap:wrap;gap:.35rem .5rem}
+ .scriptHead .variations{margin:0;display:flex}
+ .variations button{padding-inline:.58rem}
+ .scriptMeta h2{font-size:1rem}
+ .scriptMeta #cue{display:none}
+ #readText{margin-top:.5rem}
+}
+@media(max-width:380px){
+ .scriptHead .variations{flex:1}
+ .variations button{padding-inline:.28rem;flex:1;font-size:.83rem;white-space:nowrap}
+}
+@media(max-width:360px){
+ .scriptPanel{padding-inline:.72rem}
+ .scriptMeta h2{font-size:.95rem}
+ .scriptHead{gap:.35rem}
+}
+
 /* Staff controls */
 .intro{gap:1.3rem}
 .workTools,.workBtn,.soundHint,.schoolSymbol,.schoolActions,.schoolDone,.schoolPreview,.schoolFoot,.lengthOptions,.planNote{display:flex;align-items:center}
@@ -512,7 +590,7 @@ body.loading #schools{display:none}
  .schoolFoot{padding-block:.5rem}
 }
 </style>
-<meta name="application-version" content="4.3-local">
+<meta name="application-version" content="4.4-local">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
@@ -570,6 +648,11 @@ body.loading #schools{display:none}
  <div id="changes" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
  
  <div id="warning" role="alert" hidden></div>
+ <section id="inside" aria-labelledby="insideTitle" aria-describedby="insideNote" hidden>
+   <div class="insideHead"><h2 id="insideTitle">İçerideki renkler</h2><span id="insideNote">Çizelgeye göre</span></div>
+   <ul id="insideList" aria-label="Çıkış saatine göre çorap grupları"></ul>
+   <p id="insideEmpty" hidden></p>
+ </section>
  <section hidden id="readout" class="scriptPanel" aria-labelledby="readHeading">
    <div class="scriptHead">
      <div class="scriptMeta">
@@ -710,13 +793,16 @@ const Schedule = (() => {
     const daySec=86400;
     const closed=sec>=closingMinute*60;
     const current=slots.find(s=>sec>=s.start*60 && sec<s.end*60);
+    // Scheduled groups only. A group remains after its entry window ends,
+    // but leaves at the exact exit second, regardless of staff acknowledgement.
+    const inside=slots.filter(r=>r.start*60<=sec && sec<r.exit*60);
     const active=slots.find(s=>sec>=s.exit*60 && sec<(s.exit+5)*60);
     const next=slots.find(s=>sec<s.exit*60);
     const give=current||slots[0], call=active||next||slots[0];
     const giveTomorrow=sec>=slots.at(-1).end*60, callTomorrow=!next&&!active;
     const upcoming=events.filter(e=>e.time*60>sec).slice(0,4);
     const time=hm(hour*60+minute);
-    return {today,tomorrow,closed,finalCall:call===finalSlot,sec,time,seconds:pad(second),date:calendar.format(date),current,active,
+    return {today,tomorrow,closed,finalCall:call===finalSlot,sec,time,seconds:pad(second),date:calendar.format(date),current,inside,active,
       give,call,giveTomorrow,callTomorrow,upcoming,allDone:upcoming.length===0,
       giveDay:giveTomorrow?tomorrow:today,callDay:callTomorrow?tomorrow:today,
       remaining:call.exit*60-sec+(active?300:callTomorrow?daySec:0)};
@@ -1054,7 +1140,7 @@ function commitLocal(update){
   }
   if(editor)closeColors();
  }
- tick(true);if(el('warning').hidden)notify('Kaydedildi.');return true;
+ tick(true);if(el('warning').hidden&&!Object.keys(update).some(k=>k.endsWith('/done')))notify('Kaydedildi.');return true;
 }
 const isDirty=()=>!!editor&&(editor.out!==editor.original||editor.colors.some((x,i)=>editor.initial[i]!==x));
 
@@ -1092,12 +1178,34 @@ function showCard(card,c,heading,kind,time,foot,variants){
     '<div class="shade">'+(c===5?'Sarı ve<br>kırmızı':names[c])+'</div>'+
     '<div class="range">'+icon('clock')+time+'</div></div>'+picture(c)+'</div><div class="panelFoot">'+foot+'</div>';
 }
+function drawInside(s){
+  const list=el('insideList'),empty=el('insideEmpty');
+  // Keep repeated colours separate. The saved colour belongs to this
+  // particular entry, even if that colour is now out of stock.
+  list.innerHTML=s.inside.map(row=>{
+    const c=shade(s.today,row),time=hm(row.exit);
+    return '<li class="insideGroup c'+c+'" data-start="'+row.start+'">'+
+      '<img src="'+sockArt[c]+'" alt="" width="60" height="50" draggable="false">'+
+      '<div><b>'+swatch(c)+names[c]+'</b><span class="insideExit">Çıkış <time datetime="'+time+'">'+time+'</time></span></div></li>';
+  }).join('');
+  list.hidden=!s.inside.length;
+  empty.hidden=!!s.inside.length;
+  empty.textContent=s.inside.length?'':s.closed?'Aktif grup yok':'Henüz giriş yok';
+  el('inside').hidden=false;
+}
+const choiceKey=()=> 'zeplinx-sock-script/'+zone.id;
 function drawText(s){
-  el('readout').hidden=!s.active||announced(s.today,s.call);
+  // Marking an announcement only cancels its scheduled reminders.
+  el('readout').hidden=!s.active;
+  if(!s.active){textSlot='';textIndex=0;return}
   const c=shade(s.callDay,s.call);
   const variants=Announcements.version(zone,c,s.finalCall);
   const group=zone.id+'/'+s.callDay+'/'+s.call.idx;
-  if(group!==textSlot||!variants[textIndex]){textSlot=group;textIndex=0}
+  if(group!==textSlot){
+    textSlot=group;textIndex=0;
+    try{if(sessionStorage.getItem(choiceKey())===group+'/1')textIndex=1}catch{}
+  }
+  if(!variants[textIndex])textIndex=0;
   el('variants').hidden=variants.length===1;
   el('readHeading').textContent=s.finalCall?'Kapanış anonsu':'Çıkış anonsu';
   const label=(s.callTomorrow?'Yarın ':'')+hm(s.call.exit);
@@ -1128,8 +1236,10 @@ el('readout').onclick=ev=>{
   if(!btn)return;
   const selectedSlot=textSlot;
   tick();
-  if(el('variants').hidden||selectedSlot!==textSlot)return;
-  textIndex=Number(btn.dataset.text);drawText(latest);
+  if(!latest.active||el('variants').hidden||selectedSlot!==textSlot)return;
+  textIndex=Number(btn.dataset.text);
+  try{sessionStorage.setItem(choiceKey(),textSlot+'/'+textIndex)}catch{}
+  drawText(latest);
 };
 function drawCards(s){
   el('zoneName').textContent=zone.label;
@@ -1455,7 +1565,7 @@ function tick(force=false){
   const key=[s.today,s.current?.idx,s.active?.idx,s.call.idx,s.callTomorrow,s.giveTomorrow,s.allDone].join('/');
   if(force||key!==lastView){
     lastView=key;
-    drawCards(s);drawText(s);drawNext(s);
+    drawCards(s);drawInside(s);drawText(s);drawNext(s);
     if(el('plan').open)drawPlan(s);
     if(dialog.open)refreshColors(s);
   }

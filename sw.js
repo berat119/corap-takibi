@@ -1,4 +1,4 @@
-const version='zeplinx-softplay-d059189ef7b5bb';
+const version='zeplinx-softplay-af4f1b2d783fc7';
 const list=["index.html","app.webmanifest","logo.svg","icon-192.png","icon-512.png","maskable.png","DMSans_400Regular.woff","DMSans_700Bold.woff","c0.svg","c1.svg","c2.svg","c3.svg","c4.svg","c5.svg"];
 const root=new URL('./',self.location.href);
 const files=new Set(list.map(asset=>new URL(asset,root).href));
